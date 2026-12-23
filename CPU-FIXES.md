@@ -106,12 +106,6 @@ None of these is in the mod or has run in a real battle yet.
 - **Same battle?** The same rules, but not number for number.
 - **State:** on hold. Mods first have to be tried with it, one by one.
 
-### Mark where men are on the screen, on another core
-- **What it does:** this prepares a small helper picture for the graphics on another core.
-- **Saves:** 0.4 to 0.8 ms a frame (tested outside the game).
-- **Same battle?** Nothing in the battle reads it. The picture was the same in all 3,600 frames compared.
-- **State:** only if the game's own timing shows that it costs enough.
-
 ### Animate men who change from one movement to another on all cores
 - **Saves:** hardly anything. Only 171 of 4,396 poses left on the main core were of this kind on open ground, and 76 in a trench (counted in the game).
 - **State:** written, not used.
@@ -139,6 +133,7 @@ None of these is in the mod or has run in a real battle yet.
 - **Handing back results from other cores more cheaply.** About 0.5 ms, for a lot of risk.
 - **One table of vehicles for men to walk around.** Making the table costs what it saves.
 - **Sounds that skip a search for special sound areas.** Less than 0.1 ms.
+- **Mark where men are on the screen, on another core.** It costs 0.4 to 0.7 ms a frame in the game (measured, two battles). Moving it would save about 0.3 to 0.4 ms (estimated), too little to show.
 - **Pausing hidden panels and the minimap.** They already cost little.
 - **Taking dead men out of the physics or the animation.** They already cost next to nothing there.
 - **Our own compiled program code.** It would mean changing the running program, which we don't do.
