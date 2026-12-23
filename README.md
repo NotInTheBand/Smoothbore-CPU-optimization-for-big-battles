@@ -2,7 +2,7 @@
 
 **CPU optimization for big battles in Defilade.** A mod that uses more of your processor's cores. Its gain was measured in solo battles.
 
-> **Still being tested.** There is no download yet. It hasn't been tried in a real online match. Saving and loading worked with 22 and with 300 men, but only one try each, so keep a copy of a saved war you care about.
+> **Still being tested.** There is no download yet. It hasn't been tried in a match between two players over the internet. Saving and loading worked with 22 and with 300 men, but only one try each, so keep a copy of a saved war you care about.
 
 ## What it does
 
@@ -11,7 +11,7 @@ Defilade already animates most men on all processor cores. Smoothbore turns on t
 - Every animation stays.
 - Battles are meant to play out exactly as without it. The game compared 17,150 poses with the ones made on a single core, and none differed because of the other cores.
 - It doesn't touch graphics settings.
-- It is made for online battles too, whether you host or join. The other players don't need it. A real online match hasn't been tried yet. To play online without it, press F9 and turn off "Also in online battles".
+- It is made for online battles too, whether you host or join. The other players don't need it. Tried in two matches between two copies of the game on one PC, once with the mod only at the host and once only at the joining player. Both matches ran to the end without trouble. A match between two players over the internet hasn't been tried yet. To play online without it, press F9 and turn off "Also in online battles".
 
 ## What to expect
 

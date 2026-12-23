@@ -43,7 +43,8 @@ To remove it, delete the folder.
 Good to know
 ------------
 - It is made for online battles too, whether you host or join. The other players don't need it.
-  A real online match hasn't been tried yet. To play online without it, press F9 and turn off
+  Tried in two matches between two copies of the game on one PC, not yet between two players over
+  the internet. To play online without it, press F9 and turn off
   "Also in online battles".
 - It writes nothing into saved battles. Saving and loading worked (one try each with 22 and 300 men).
 - You can use Defilade FPS Optimizer by P3LAY too. Where both change the same thing, Smoothbore leaves it

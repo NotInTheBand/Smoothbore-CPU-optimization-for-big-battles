@@ -2,7 +2,7 @@
 
 A mod for the Steam game Defilade that lowers the processor load of big battles. Subtitle: "CPU optimization for big battles". The user chose the name.
 
-**State (December 2026): being tested, not published.** The one part in it was measured in the real game under the mod's older name. Version 0.1.0 with this code and name has run there too, in a solo trench battle of 400 men, without script errors. Saving and loading worked with 22 and 300 men. The host's side was measured with two programs and no second player. A real online match hasn't been tried.
+**State (December 2026): being tested, not published.** The one part in it was measured in the real game under the mod's older name. Version 0.1.0 with this code and name has run there too, in a solo trench battle of 400 men, without script errors. Saving and loading worked with 22 and 300 men. The host's side was measured with two programs and no second player. Two matches between two copies on one PC passed, with the mod only at the host and only at the joining player. A match between two players over the internet hasn't been tried.
 
 GitHub (`NotInTheBand/Smoothbore-CPU-optimization-for-big-battles`, branch `main`) is the source of truth for what players get. Work on a branch and open a pull request.
 
@@ -54,7 +54,7 @@ From the user:
 
 - The battle plays out exactly as without the mod, and no animation that a player can see goes. No graphics or VRAM work.
 - Spread the load over more cores where possible.
-- It works in online battles too, for host and guests, without the other players needing it (December 2026). F9 has a switch for online battles alone. No real match has been tried yet, so the texts say that until one was played.
+- It works in online battles too, for host and guests, without the other players needing it (December 2026). F9 has a switch for online battles alone. It was tried between two copies on one PC, not between two players over the internet, so the texts say that until such a match was played.
 - Aim for averages that are higher every time, not a single good number.
 
 Following from those:
