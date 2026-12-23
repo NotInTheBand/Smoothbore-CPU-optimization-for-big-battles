@@ -2,7 +2,7 @@
 
 A mod for the Steam game Defilade that lowers the processor load of big battles. Subtitle: "CPU optimization for big battles". The user chose the name.
 
-**State (December 2026): being tested, not published.** The one part in it was measured in the real game under the mod's older name. Saving and loading worked with it (22 and 300 men, one try each). A real online match hasn't been tried, and neither has the zip from this repository.
+**State (December 2026): being tested, not published.** The one part in it was measured in the real game under the mod's older name. Version 0.1.0 with this code and name has run there too, in a solo trench battle of 400 men, without script errors. Saving and loading worked with 22 and 300 men. A real online match hasn't been tried, and what hosts gain or lose isn't measured.
 
 GitHub (`NotInTheBand/Smoothbore-CPU-optimization-for-big-battles`, branch `main`) is the source of truth for what players get. Work on a branch and open a pull request.
 
