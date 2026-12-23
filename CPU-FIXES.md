@@ -41,8 +41,8 @@ The fix in the mod is made to work in online battles too, whether you host or jo
 ### Skip a count that nothing uses
 - **What it does:** this leaves out a small, regular count for men in cover that doesn't affect the battle.
 - **Saves:** no gain (measured, 5 battles, -0.6%).
-- **Same battle?** It should be. Our first check raised an alarm that looks like a fault of the check. A corrected check is being run.
-- **State:** left out.
+- **Same battle?** Yes: 7,276 comparisons in a real battle with 361 men, no difference. An alarm in our first check was a fault of the check.
+- **State:** left out, because it saves nothing we can measure.
 
 **All four together**, in solo battles, saved 14.5% of each step in a trench (measured, 10 battles) and 4.8% on open ground (6 battles, not clear). In the trench, nearly all of that comes from the animation fix, and we can't show that the others add anything.
 
