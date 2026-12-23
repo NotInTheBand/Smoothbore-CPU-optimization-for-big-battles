@@ -1,6 +1,6 @@
 # Smoothbore
 
-A mod for the Steam game Defilade that lowers the processor load of big single-player battles. Subtitle: "CPU optimization for big battles". The user chose the name.
+A mod for the Steam game Defilade that lowers the processor load of big battles. Subtitle: "CPU optimization for big battles". The user chose the name.
 
 **State (December 2026): being tested, not published.** The one part in it was measured in the real game under the mod's older name. Saving and loading with it hasn't been tried, and neither has the zip from this repository.
 
@@ -41,6 +41,7 @@ From the user:
 
 - The battle plays out exactly as without the mod, and no animation that a player can see goes. No graphics or VRAM work.
 - Spread the load over more cores where possible.
+- It should work in online battles too (December 2026). Until the code does, say that support is planned and that this version switches itself off there.
 - Aim for averages that are higher every time, not a single good number.
 
 Following from those:
@@ -48,7 +49,7 @@ Following from those:
 - A part ships only with a measured gain of its own in several real battles, and without a single difference from the game.
 - A part that works something out itself goes through `twin.gd`. A part that only turns on a switch of the game runs the game's own code.
 - Change the game only through `tools.put`. List every name a part needs in `NEEDS`, so that it stays off if an update removed one.
-- Nothing runs in an online battle.
+- A part runs in online battles only once it's shown to be safe there, also with players who don't have the mod (`ONLINE` in the part). None is yet.
 - Never draw from the game's shared random numbers in a part.
 - No `class_name` and no `preload`: DefiladeSE loads the scripts from text.
 - Say only what was measured, on what and how often. Mark estimates as estimates. The numbers in `README.md`, `README-players.txt` and `CPU-FIXES.md` have to agree.

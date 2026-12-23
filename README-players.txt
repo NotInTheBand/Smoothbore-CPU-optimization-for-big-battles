@@ -3,7 +3,7 @@ Smoothbore for Defilade
 
 CPU optimization for big battles.
 
-Lowers the processor load of big single-player battles by using more of your processor's cores.
+Lowers the processor load of big battles by using more of your processor's cores.
 It doesn't touch graphics settings, and it doesn't change how a battle plays.
 
 
@@ -18,7 +18,8 @@ ALL-CPU-FIXES.txt lists every fix we built or turned down, with what it saves an
 
 What to expect
 --------------
-Measured on one PC in battles of 400 men, with the mod switched on and off within the same battle:
+Measured on one PC in single-player battles of 400 men, with the mod switched on and off within
+the same battle:
 
 - Trench battle: 13% less time for each step of the game (7 battles, likely range 8 to 17%).
 - Open ground: no clear difference.
@@ -37,7 +38,7 @@ To remove it, delete the folder.
 
 Good to know
 ------------
-- It does nothing in online battles.
+- Support for online battles is planned. This test version still switches itself off in them.
 - It writes nothing into saved battles. Saving and loading with it is still to be tried.
 - If a game update removes something it needs, it stays off and says so in DefiladeSE's log.
 - Made for Defilade 0.1.261.
