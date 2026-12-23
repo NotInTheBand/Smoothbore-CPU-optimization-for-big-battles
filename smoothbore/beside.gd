@@ -19,6 +19,7 @@ const LARGEST := 4 << 20   # letters of script. More than that isn't read
 var version := ""      # "" while that mod isn't in use
 var _text := ""
 var _closed := ""      # why its scripts can't be told, or ""
+var _found := {}       # part -> what clash said. It's asked twice a second, and searching takes time
 
 
 # Again whenever a mod is switched on, off or loaded anew.
@@ -26,6 +27,7 @@ func look(se: Object) -> void:
 	version = ""
 	_text = ""
 	_closed = ""
+	_found.clear()
 	var mods = se.get("mods")
 	var it = mods.get(ID) if mods is Dictionary else null
 	if not it is Dictionary or it.get("status") != "loaded":
@@ -48,7 +50,15 @@ func known() -> bool:
 
 # "" if `part` may run beside that mod, otherwise why it steps back.
 func clash(part: Object) -> String:
-	if version == "" or not "GIVES_WAY" in part:
+	if version == "":
+		return ""
+	if not _found.has(part):
+		_found[part] = _search(part)
+	return _found[part]
+
+
+func _search(part: Object) -> String:
+	if not "GIVES_WAY" in part:
 		return ""
 	if _closed != "":
 		return _closed
