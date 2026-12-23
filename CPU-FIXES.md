@@ -48,6 +48,18 @@ All measurements are from single player. The fix in the mod is made to work in o
 
 None of these is in the mod or has run in a real battle yet.
 
+### Finish animating wounded men and medics on all cores
+- **What it does:** this does the last step of animating wounded men, medics and men who drag others on all cores.
+- **Saves:** 3.5 to 4 ms of each step on open ground, about 2 ms in a trench (estimated).
+- **Same battle?** No difference in 97,000 poses, tested outside the game. Every animation stays.
+- **State:** ready for its test in the real game.
+
+### Prepare men in trenches on all cores
+- **What it does:** this works out how a man in a trench should stand on the other cores too, for the men where the order can't matter.
+- **Saves:** 4 to 5 ms of each step in a trench battle (estimated). Nothing on open ground.
+- **Same battle?** No difference in 600,000 comparisons, tested outside the game.
+- **State:** waits for its test in the real game. It works only together with the animation fix that is in the mod.
+
 ### Work out each man's height above the ground on all cores
 - **What it does:** this moves working out where a man's feet touch the ground to the core that animates him.
 - **Saves:** 0.5 to 1 ms of each step (estimated).
