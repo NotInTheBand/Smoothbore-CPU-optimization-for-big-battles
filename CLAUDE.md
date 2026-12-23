@@ -2,7 +2,7 @@
 
 A mod for the Steam game Defilade that lowers the processor load of big battles. Subtitle: "CPU optimization for big battles". The user chose the name.
 
-**State (December 2026): being tested, not published.** The one part in it was measured in the real game under the mod's older name. Saving and loading with it hasn't been tried, and neither has the zip from this repository.
+**State (December 2026): being tested, not published.** The one part in it was measured in the real game under the mod's older name. Saving and loading with it and a real online match haven't been tried, and neither has the zip from this repository.
 
 GitHub (`NotInTheBand/Smoothbore-CPU-optimization-for-big-battles`, branch `main`) is the source of truth for what players get. Work on a branch and open a pull request.
 
@@ -41,7 +41,7 @@ From the user:
 
 - The battle plays out exactly as without the mod, and no animation that a player can see goes. No graphics or VRAM work.
 - Spread the load over more cores where possible.
-- It should work in online battles too (December 2026). Until the code does, say that support is planned and that this version switches itself off there.
+- It works in online battles too, for host and guests, without the other players needing it (December 2026). F9 has a switch for online battles alone. No real match has been tried yet, so the texts say that until one was played.
 - Aim for averages that are higher every time, not a single good number.
 
 Following from those:
@@ -49,7 +49,7 @@ Following from those:
 - A part ships only with a measured gain of its own in several real battles, and without a single difference from the game.
 - A part that works something out itself goes through `twin.gd`. A part that only turns on a switch of the game runs the game's own code.
 - Change the game only through `tools.put`. List every name a part needs in `NEEDS`, so that it stays off if an update removed one.
-- A part runs in online battles only once it's shown to be safe there, also with players who don't have the mod (`ONLINE` in the part). None is yet.
+- A part runs in online battles only if it changes nothing for the other players, also those who don't have the mod (`ONLINE` in the part). `pose_cores` does, by reading the game's code and a try outside the game.
 - Never draw from the game's shared random numbers in a part.
 - No `class_name` and no `preload`: DefiladeSE loads the scripts from text.
 - Say only what was measured, on what and how often. Mark estimates as estimates. The numbers in `README.md`, `README-players.txt` and `CPU-FIXES.md` have to agree.

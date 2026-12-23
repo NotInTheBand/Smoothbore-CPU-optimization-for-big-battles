@@ -1,10 +1,11 @@
 extends RefCounted
 # Turns on three of the game's own switches, so that men in trenches, behind cover or carrying crates are posed on all
 # cores like the others. Every man still gets the same pose, only on another core.
+# Works online too: it changes only which core animates a man, on this computer.
 const LABEL := "Pose more men on all cores"
 const ABOUT := "Men in trenches, behind cover or carrying crates are animated on all cores too, like the others. Every animation stays. Helps most in trench battles."
 const ON := true
-const ONLINE := false
+const ONLINE := true
 const CREW := "res://scripts/units/pose_crew.gd"
 const SOLDIER := "res://scripts/units/soldier.gd"
 const NEEDS := {CREW: ["on", "sets_on"], SOLDIER: ["crate_crew_on", "ktake_crew_on"]}

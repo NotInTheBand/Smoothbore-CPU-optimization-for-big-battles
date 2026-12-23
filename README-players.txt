@@ -38,7 +38,9 @@ To remove it, delete the folder.
 
 Good to know
 ------------
-- Support for online battles is planned. This test version still switches itself off in them.
+- It is made for online battles too, whether you host or join. The other players don't need it.
+  A real online match hasn't been tried yet. To play online without it, press F9 and turn off
+  "Also in online battles".
 - It writes nothing into saved battles. Saving and loading with it is still to be tried.
 - If a game update removes something it needs, it stays off and says so in DefiladeSE's log.
 - Made for Defilade 0.1.261.

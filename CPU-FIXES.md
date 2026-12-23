@@ -12,7 +12,7 @@ The rule for every fix: the battle has to play out exactly as it would without i
 - A **step** is one round of the game's work: one drawn frame and the battle moments that belong to it. In a battle of 400 men on our PC it took about 76 to 100 thousandths of a second (ms). Shorter steps mean more frames and less slow motion.
 - "No clear gain" means that the difference was no larger than what chance alone gives.
 
-All measurements are from single player. Support for online battles is planned; this test version still switches itself off in them.
+All measurements are from single player. The fix in the mod is made to work in online battles too, whether you host or join, and the other players don't need it. That is read from the game's code; a real match hasn't been tried yet. A switch turns it off for online battles only.
 
 ## In the mod
 

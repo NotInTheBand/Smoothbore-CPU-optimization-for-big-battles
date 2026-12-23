@@ -6,7 +6,7 @@ extends Node
 #   const LABEL := "Short name"
 #   const ABOUT := "What it does and what it gained."
 #   const ON := true        # on unless the player turns it off
-#   const ONLINE := false   # true only if it's shown to be safe with players who don't have the mod
+#   const ONLINE := false   # true once it's shown that it changes nothing for the other players in an online battle
 #   const CHOICES := ["Off", "On"]   # optional: a list and not a switch. The first is the default, "Off" is off
 #   const NEEDS := {"res://scripts/a.gd": ["some_value", "some_function/2"]}   # 2 arguments
 #   const NEXT_BATTLE := true   # optional: runs from the menu on, and never changes during a battle
@@ -35,6 +35,7 @@ var _layers := {}    # the game's script -> ours on top of it
 var _twin: GDScript
 var _wait := 0.0
 var _again := true   # parts for the next battle have to decide again
+var _online_on := true   # the player's switch for online battles
 
 
 func _mod_init(the_api) -> void:
@@ -44,6 +45,11 @@ func _mod_init(the_api) -> void:
 	_twin = api.load_script("twin.gd")
 	if tools_script == null or _twin == null:
 		return
+	_online_on = bool(api.register_setting("online", {
+		"type": "bool", "label": "Also in online battles", "default": true,
+		"description": "Works whether you host or join, and the other players don't need the mod. Turn it off to play online without it.",
+		"callback": _switch_online,
+	}))
 	var files := DirAccess.get_files_at(api.mod_dir.path_join("parts"))
 	files.sort()
 	for file in files:
@@ -92,6 +98,11 @@ func switch(id: String, value: Variant) -> void:
 		_decide_again()
 
 
+func _switch_online(value: Variant) -> void:
+	_online_on = bool(value)
+	look()
+
+
 # The node's own _ready hasn't run yet, but the game has already set some of its values.
 func _layer(node: Node) -> void:
 	var script: Script = node.get_script()
@@ -100,7 +111,7 @@ func _layer(node: Node) -> void:
 	for id in parts:
 		var it: Dictionary = parts[id]
 		var file: String = it["part"].LAYERS.get(script.resource_path, "") if "LAYERS" in it["part"] else ""
-		if file == "" or it["broken"] or not (it["on"] or id in ahead) or _online():
+		if file == "" or it["broken"] or not (it["on"] or id in ahead) or (_online() and not _fits_online(it)):
 			continue
 		if not _layers.has(script.resource_path):
 			# A part that lacks something isn't worth a changed script.
@@ -143,6 +154,10 @@ func _online() -> bool:
 	return load(SOLO).call("single_player") != true
 
 
+func _fits_online(it: Dictionary) -> bool:
+	return _online_on and it["part"].ONLINE
+
+
 # Makes what runs match what should run now.
 func look() -> void:
 	_wait = 0.0
@@ -166,7 +181,7 @@ func look() -> void:
 			# Also puts right what a crash left behind.
 			_undo(it)
 			it["state"] = "off"
-		var want: bool = (battle or early) and it["on"] and not it["broken"] and (it["part"].ONLINE or not online)
+		var want: bool = (battle or early) and it["on"] and not it["broken"] and (not online or _fits_online(it))
 		if want and it["state"] == "off":
 			_start(id, it)
 		elif not want and it["state"] != "off":
