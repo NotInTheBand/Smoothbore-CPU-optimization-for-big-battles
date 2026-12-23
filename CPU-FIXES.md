@@ -62,6 +62,12 @@ None of these is in the mod or has run in a real battle yet.
 - **Same battle?** No difference in 600,000 comparisons, tested outside the game.
 - **State:** waits for its test in the real game. It works only together with the animation fix that is in the mod, and like that one it probably doesn't speed up a hosted battle.
 
+### Faster target search for vehicles
+- **What it does:** when a tank or a machine gun on a vehicle looks for a target, this compares only men who are close together, and finds the same groups.
+- **Saves:** not measured. It can matter only in battles with many vehicles and many men close together.
+- **Same battle?** The same target in all 2,144 searches, tested outside the game.
+- **State:** waits for its test in the real game. This is work that the battle itself does, so unlike the animation fixes it could also help a match you host.
+
 ### Work out each man's height above the ground on all cores
 - **What it does:** this moves working out where a man's feet touch the ground to the core that animates him.
 - **Saves:** 0.5 to 1 ms of each step (estimated).
@@ -110,11 +116,11 @@ None of these is in the mod or has run in a real battle yet.
 - **Saves:** hardly anything. Only 171 of 4,396 poses left on the main core were of this kind on open ground, and 76 in a trench (counted in the game).
 - **State:** written, not used.
 
-### Faster aim for vehicle gunners
+### Faster aim for vehicle gunners (first version)
 - **What it does:** this counts and measures less for the same choice of target.
 - **Saves:** 23 to 44% of one machine gunner's search (tested outside the game). It would matter only in battles full of vehicles.
 - **Same battle?** The same target in all 4,560 choices, tested outside the game.
-- **State:** not built. A battle with many vehicles has to be measured first.
+- **State:** replaced by "Faster target search for vehicles" above.
 
 ### Work out a sound once for everybody who hears it
 - **Saves:** about 0.5 ms in each battle moment under heavy fire (estimated).
