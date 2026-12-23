@@ -25,9 +25,10 @@ Measured on one PC in solo battles of 400 men, with the mod switched on and off 
 
 Your numbers will differ. Small battles gain little.
 
-Hosting a match: don't expect a faster battle. Defilade usually runs a hosted battle in a second program,
-which this mod probably doesn't speed up. At best your own picture gets smoother. Because both programs
-share the processor, it could also slow the battle a little. That hasn't been measured yet.
+If you host, your own picture should get smoother. The battle itself runs at the same speed, so orders
+don't arrive sooner. Measured in two trench battles set up like a hosted match, with about 400 men and
+10 vehicles but no second player: your window needed about 16% less time for each picture (likely range
+6 to 26%), and the battle's speed didn't change by more than about 4% either way.
 
 
 Installing

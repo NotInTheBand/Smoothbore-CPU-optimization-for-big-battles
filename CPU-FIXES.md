@@ -14,15 +14,15 @@ The rule for every fix: the battle has to play out exactly as it would without i
 
 The fix in the mod is made to work in online battles too, whether you host or join, and the other players don't need it. That is read from the game's code; a real match hasn't been tried yet. A switch turns it off for online battles only.
 
-**Working online doesn't mean faster online.** All times here come from solo battles in one program, which is how they run with DefiladeSE. When you host a match, Defilade usually runs the battle in a second program. A fix for animation probably doesn't make that battle any faster. At best your own picture gets smoother. Because both programs share the processor, it could even slow the battle a little. Nobody has measured that yet.
+**Working online doesn't mean a faster battle online.** Unless it says otherwise, all times here come from solo battles in one program, which is how they run with DefiladeSE. When you host a match, Defilade usually runs the battle in a second program. The fix in the mod should make your own picture smoother then, but the battle itself runs at the same speed, so orders don't arrive sooner.
 
 ## In the mod
 
 ### Animate men in trenches and behind cover on all cores
 - **What it does:** Defilade already animates most men on all processor cores. This turns on the game's own switches that do the same for men in trenches, behind cover or carrying crates.
-- **Saves:** solo trench battle, 13% of each step (measured, 7 battles, likely between 8 and 17%). Solo battle on open ground, no clear gain (6 battles, +0.7%). Hosted match: not measured, and probably no faster battle (see above).
+- **Saves:** solo trench battle, 13% of each step (measured, 7 battles, likely between 8 and 17%). Solo battle on open ground, no clear gain (6 battles, +0.7%). Set up like a hosted match, without a second player: about 16% less time for each picture in the host's window (measured, 2 trench battles with about 400 men and 10 vehicles, likely between 6 and 26%), and no difference in the battle's speed beyond about 4% either way.
 - **Same battle?** Yes, as far as checked. The game compared 17,150 poses with the ones made on a single core: none differed because of the other cores. Every animation stays.
-- **State:** in the mod, on by default. Saving and loading worked with 22 and with 300 men, and the save also loads and runs without the mod (one try each). Still to do: hosted matches, and more close-up pictures.
+- **State:** in the mod, on by default. Saving and loading worked with 22 and with 300 men, and the save also loads and runs without the mod (one try each). Still to do: a real online match, and more close-up pictures.
 
 ## Built and tried in the real game, but not in the mod
 

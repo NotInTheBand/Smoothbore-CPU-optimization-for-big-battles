@@ -2,7 +2,7 @@
 
 A mod for the Steam game Defilade that lowers the processor load of big battles. Subtitle: "CPU optimization for big battles". The user chose the name.
 
-**State (December 2026): being tested, not published.** The one part in it was measured in the real game under the mod's older name. Version 0.1.0 with this code and name has run there too, in a solo trench battle of 400 men, without script errors. Saving and loading worked with 22 and 300 men. A real online match hasn't been tried, and what hosts gain or lose isn't measured.
+**State (December 2026): being tested, not published.** The one part in it was measured in the real game under the mod's older name. Version 0.1.0 with this code and name has run there too, in a solo trench battle of 400 men, without script errors. Saving and loading worked with 22 and 300 men. The host's side was measured with two programs and no second player. A real online match hasn't been tried.
 
 GitHub (`NotInTheBand/Smoothbore-CPU-optimization-for-big-battles`, branch `main`) is the source of truth for what players get. Work on a branch and open a pull request.
 
@@ -64,7 +64,7 @@ Following from those:
 - A part runs in online battles only if it changes nothing for the other players, also those who don't have the mod (`ONLINE` in the part). `pose_cores` does, by reading the game's code and a try outside the game.
 - Never draw from the game's shared random numbers in a part.
 - No `class_name` and no `preload`: DefiladeSE loads the scripts from text.
-- The 13% is from solo battles in one program, so always say "solo" with it. A hosted battle probably gets no faster, and that isn't measured.
+- The 13% is from solo battles in one program, so always say "solo" with it. For hosts, say that their own picture should get smoother and that the battle runs at the same speed. Never promise a faster battle or orders that arrive sooner. Measured in two trench battles with two programs and no second player: about 16% less time per picture (±10), battle speed +0.3% (±3.4).
 - Say only what was measured, on what and how often. Mark estimates as estimates. The numbers in `README.md`, `README-players.txt` and `CPU-FIXES.md` have to agree.
 
 ## Version

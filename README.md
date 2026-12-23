@@ -24,7 +24,10 @@ Measured on one PC in solo battles of 400 men (200 a side), with the mod switche
 
 A step is one drawn frame and the battle moments that belong to it. Your numbers will differ, and small battles gain little.
 
-**Hosting a match: don't expect a faster battle.** Defilade usually runs a hosted battle in a second program, which this mod probably doesn't speed up. At best your own picture gets smoother. Because both programs share the processor, it could also slow the battle a little. That hasn't been measured yet.
+**If you host, your own picture should get smoother. The battle itself runs at the same speed, so orders don't arrive sooner.** Defilade usually runs a hosted battle in a second program. We measured that setup in two trench battles with about 400 men and 10 vehicles, without a second player:
+
+- Your window needed about 16% less time for each picture (likely between 6 and 26%).
+- The battle's speed didn't change by more than about 4% either way, which is as closely as we could measure.
 
 [All CPU fixes](CPU-FIXES.md) lists everything we built, tested or turned down, with what it saves and why.
 

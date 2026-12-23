@@ -53,7 +53,7 @@ func _mod_init(the_api) -> void:
 	_beside = beside_script.new()
 	_online_on = bool(api.register_setting("online", {
 		"type": "bool", "label": "Also in online battles", "default": true,
-		"description": "Works whether you host or join, and the other players don't need the mod. Its gain was measured in solo battles only. Turn it off to play online without it.",
+		"description": "Works whether you host or join, and the other players don't need the mod. If you host, your own picture should get smoother, but the battle runs at the same speed. Turn it off to play online without it.",
 		"callback": _switch_online,
 	}))
 	_first = bool(api.register_setting("beside", {
