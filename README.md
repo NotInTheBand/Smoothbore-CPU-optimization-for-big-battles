@@ -1,8 +1,8 @@
 # Smoothbore
 
-**CPU optimization for big battles in Defilade.** A mod that uses more of your processor's cores.
+**CPU optimization for big battles in Defilade.** A mod that uses more of your processor's cores. Its gain was measured in solo battles.
 
-> **Still being tested.** There is no download yet. It hasn't been tried in a real online match. Saving and loading a battle with it hasn't been tried either, so don't use it with a saved war you care about.
+> **Still being tested.** There is no download yet. It hasn't been tried in a real online match. Saving and loading worked with 22 and with 300 men, but only one try each, so keep a copy of a saved war you care about.
 
 ## What it does
 
@@ -15,14 +15,16 @@ Defilade already animates most men on all processor cores. Smoothbore turns on t
 
 ## What to expect
 
-Measured on one PC in single-player battles of 400 men (200 a side), with the mod switched on and off within the same battle:
+Measured on one PC in solo battles of 400 men (200 a side), with the mod switched on and off within the same battle:
 
-| Battle | Time for each step of the game |
+| Solo battle | Time for each step of the game |
 |---|---|
 | Trench battle | about 13% less (7 battles, likely between 8 and 17%) |
 | Open ground | no clear gain (6 battles) |
 
 A step is one drawn frame and the battle moments that belong to it. Your numbers will differ, and small battles gain little.
+
+**Hosting a match: don't expect a faster battle.** Defilade usually runs a hosted battle in a second program, which this mod probably doesn't speed up. At best your own picture gets smoother. Because both programs share the processor, it could also slow the battle a little. That hasn't been measured yet.
 
 [All CPU fixes](CPU-FIXES.md) lists everything we built, tested or turned down, with what it saves and why.
 

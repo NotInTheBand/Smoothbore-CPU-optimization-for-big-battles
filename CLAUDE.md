@@ -2,7 +2,7 @@
 
 A mod for the Steam game Defilade that lowers the processor load of big battles. Subtitle: "CPU optimization for big battles". The user chose the name.
 
-**State (December 2026): being tested, not published.** The one part in it was measured in the real game under the mod's older name. Saving and loading with it and a real online match haven't been tried, and neither has the zip from this repository.
+**State (December 2026): being tested, not published.** The one part in it was measured in the real game under the mod's older name. Saving and loading worked with it (22 and 300 men, one try each). A real online match hasn't been tried, and neither has the zip from this repository.
 
 GitHub (`NotInTheBand/Smoothbore-CPU-optimization-for-big-battles`, branch `main`) is the source of truth for what players get. Work on a branch and open a pull request.
 
@@ -52,6 +52,7 @@ Following from those:
 - A part runs in online battles only if it changes nothing for the other players, also those who don't have the mod (`ONLINE` in the part). `pose_cores` does, by reading the game's code and a try outside the game.
 - Never draw from the game's shared random numbers in a part.
 - No `class_name` and no `preload`: DefiladeSE loads the scripts from text.
+- The 13% is from solo battles in one program, so always say "solo" with it. A hosted battle probably gets no faster, and that isn't measured.
 - Say only what was measured, on what and how often. Mark estimates as estimates. The numbers in `README.md`, `README-players.txt` and `CPU-FIXES.md` have to agree.
 
 ## Version

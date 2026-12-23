@@ -47,7 +47,7 @@ func _mod_init(the_api) -> void:
 		return
 	_online_on = bool(api.register_setting("online", {
 		"type": "bool", "label": "Also in online battles", "default": true,
-		"description": "Works whether you host or join, and the other players don't need the mod. Turn it off to play online without it.",
+		"description": "Works whether you host or join, and the other players don't need the mod. Its gain was measured in solo battles only. Turn it off to play online without it.",
 		"callback": _switch_online,
 	}))
 	var files := DirAccess.get_files_at(api.mod_dir.path_join("parts"))

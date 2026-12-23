@@ -12,15 +12,17 @@ The rule for every fix: the battle has to play out exactly as it would without i
 - A **step** is one round of the game's work: one drawn frame and the battle moments that belong to it. In a battle of 400 men on our PC it took about 76 to 100 thousandths of a second (ms). Shorter steps mean more frames and less slow motion.
 - "No clear gain" means that the difference was no larger than what chance alone gives.
 
-All measurements are from single player. The fix in the mod is made to work in online battles too, whether you host or join, and the other players don't need it. That is read from the game's code; a real match hasn't been tried yet. A switch turns it off for online battles only.
+The fix in the mod is made to work in online battles too, whether you host or join, and the other players don't need it. That is read from the game's code; a real match hasn't been tried yet. A switch turns it off for online battles only.
+
+**Working online doesn't mean faster online.** All times here come from solo battles in one program, which is how they run with DefiladeSE. When you host a match, Defilade usually runs the battle in a second program. A fix for animation probably doesn't make that battle any faster. At best your own picture gets smoother. Because both programs share the processor, it could even slow the battle a little. Nobody has measured that yet.
 
 ## In the mod
 
 ### Animate men in trenches and behind cover on all cores
 - **What it does:** Defilade already animates most men on all processor cores. This turns on the game's own switches that do the same for men in trenches, behind cover or carrying crates.
-- **Saves:** trench battle, 13% of each step (measured, 7 battles, likely between 8 and 17%). Open ground, no clear gain (6 battles, +0.7%).
+- **Saves:** solo trench battle, 13% of each step (measured, 7 battles, likely between 8 and 17%). Solo battle on open ground, no clear gain (6 battles, +0.7%). Hosted match: not measured, and probably no faster battle (see above).
 - **Same battle?** Yes, as far as checked. The game compared 17,150 poses with the ones made on a single core: none differed because of the other cores. Every animation stays.
-- **State:** in the mod, on by default. Still to do: saving and loading a real battle with it, and more close-up pictures.
+- **State:** in the mod, on by default. Saving and loading worked with 22 and with 300 men, and the save also loads and runs without the mod (one try each). Still to do: hosted matches, and more close-up pictures.
 
 ## Built and tried in the real game, but not in the mod
 
@@ -42,7 +44,7 @@ All measurements are from single player. The fix in the mod is made to work in o
 - **Same battle?** It should be. Our first check raised an alarm that looks like a fault of the check. A corrected check is being run.
 - **State:** left out.
 
-**All four together** saved 14.5% of each step in a trench (measured, 10 battles) and 4.8% on open ground (6 battles, not clear). In the trench, nearly all of that comes from the animation fix, and we can't show that the others add anything.
+**All four together**, in solo battles, saved 14.5% of each step in a trench (measured, 10 battles) and 4.8% on open ground (6 battles, not clear). In the trench, nearly all of that comes from the animation fix, and we can't show that the others add anything.
 
 ## Being worked on
 
@@ -52,19 +54,19 @@ None of these is in the mod or has run in a real battle yet.
 - **What it does:** this does the last step of animating wounded men, medics and men who drag others on all cores.
 - **Saves:** 3.5 to 4 ms of each step on open ground, about 2 ms in a trench (estimated).
 - **Same battle?** No difference in 97,000 poses, tested outside the game. Every animation stays.
-- **State:** ready for its test in the real game.
+- **State:** ready for its test in the real game. Like the fix in the mod, it probably doesn't speed up a hosted battle.
 
 ### Prepare men in trenches on all cores
 - **What it does:** this works out how a man in a trench should stand on the other cores too, for the men where the order can't matter.
 - **Saves:** 4 to 5 ms of each step in a trench battle (estimated). Nothing on open ground.
 - **Same battle?** No difference in 600,000 comparisons, tested outside the game.
-- **State:** waits for its test in the real game. It works only together with the animation fix that is in the mod.
+- **State:** waits for its test in the real game. It works only together with the animation fix that is in the mod, and like that one it probably doesn't speed up a hosted battle.
 
 ### Work out each man's height above the ground on all cores
 - **What it does:** this moves working out where a man's feet touch the ground to the core that animates him.
 - **Saves:** 0.5 to 1 ms of each step (estimated).
 - **Same battle?** No difference in 360,000 poses, tested outside the game.
-- **State:** waits for its test. A gain this small may be impossible to show, and then it stays out.
+- **State:** waits for its test. A gain this small may be impossible to show, and then it stays out. It probably doesn't speed up a hosted battle either.
 
 ### Less work for wounded men who lie still
 - **What it does:** this ends three checks for a wounded man early when they can't matter.

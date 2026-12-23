@@ -3,7 +3,7 @@ Smoothbore for Defilade
 
 CPU optimization for big battles.
 
-Lowers the processor load of big battles by using more of your processor's cores.
+Lowers the processor load of big solo battles by using more of your processor's cores.
 It doesn't touch graphics settings, and it doesn't change how a battle plays.
 
 
@@ -18,13 +18,16 @@ ALL-CPU-FIXES.txt lists every fix we built or turned down, with what it saves an
 
 What to expect
 --------------
-Measured on one PC in single-player battles of 400 men, with the mod switched on and off within
-the same battle:
+Measured on one PC in solo battles of 400 men, with the mod switched on and off within the same battle:
 
 - Trench battle: 13% less time for each step of the game (7 battles, likely range 8 to 17%).
 - Open ground: no clear difference.
 
 Your numbers will differ. Small battles gain little.
+
+Hosting a match: don't expect a faster battle. Defilade usually runs a hosted battle in a second program,
+which this mod probably doesn't speed up. At best your own picture gets smoother. Because both programs
+share the processor, it could also slow the battle a little. That hasn't been measured yet.
 
 
 Installing
@@ -41,7 +44,7 @@ Good to know
 - It is made for online battles too, whether you host or join. The other players don't need it.
   A real online match hasn't been tried yet. To play online without it, press F9 and turn off
   "Also in online battles".
-- It writes nothing into saved battles. Saving and loading with it is still to be tried.
+- It writes nothing into saved battles. Saving and loading worked (one try each with 22 and 300 men).
 - If a game update removes something it needs, it stays off and says so in DefiladeSE's log.
 - Made for Defilade 0.1.261.
 - Free software under the GNU GPL, version 3 only. The text is in LICENSE.
