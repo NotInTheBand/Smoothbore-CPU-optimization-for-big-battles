@@ -48,7 +48,7 @@ The fix in the mod is made to work in online battles too, whether you host or jo
 
 ## Being worked on
 
-None of these is in the mod or has run in a real battle yet.
+None of these is in the mod. Unless it says otherwise, none has run in a real battle yet.
 
 ### Finish animating wounded men and medics on all cores
 - **What it does:** this does the last step of animating wounded men, medics and men who drag others on all cores.
@@ -65,8 +65,8 @@ None of these is in the mod or has run in a real battle yet.
 ### Faster target search for vehicles
 - **What it does:** when a tank or a machine gun on a vehicle looks for a target, this compares only men who are close together, and finds the same groups.
 - **Saves:** not measured. It can matter only in battles with many vehicles and many men close together.
-- **Same battle?** The same target in all 2,144 searches, tested outside the game.
-- **State:** waits for its test in the real game. This is work that the battle itself does, so unlike the animation fixes it could also help a match you host.
+- **Same battle?** The same target in all 2,144 searches, tested outside the game. In the game, tank guns gave the same result in 2,561 of 2,562 searches. The one difference points to a fault in the check, which is corrected.
+- **State:** the check has to be repeated without any difference, with machine guns too, before its speed is measured. This is work that the battle itself does, so unlike the animation fixes it could also help a match you host.
 
 ### Work out each man's height above the ground on all cores
 - **What it does:** this moves working out where a man's feet touch the ground to the core that animates him.
