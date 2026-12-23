@@ -55,6 +55,21 @@ func put_back() -> void:
 	_changes.clear()
 
 
+# The first switch of the game that no longer has the value we gave it, or "". Only static ones: a unit's own values
+# change all the time.
+func lost() -> String:
+	var seen := {}
+	for i in range(_changes.size() - 1, -1, -1):   # our newest value counts
+		var change: Array = _changes[i]
+		var object = change[0].get_ref()
+		if not object is Script or seen.has([object, change[1]]):
+			continue
+		seen[[object, change[1]]] = true
+		if not is_same(object.get(change[1]), change[3]):
+			return change[1]
+	return ""
+
+
 # "" if the game has everything in `needs`, otherwise the first thing it lacks.
 func missing(needs: Dictionary) -> String:
 	for path in needs:

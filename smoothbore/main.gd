@@ -10,6 +10,7 @@ extends Node
 #   const CHOICES := ["Off", "On"]   # optional: a list and not a switch. The first is the default, "Off" is off
 #   const NEEDS := {"res://scripts/a.gd": ["some_value", "some_function/2"]}   # 2 arguments
 #   const NEXT_BATTLE := true   # optional: runs from the menu on, and never changes during a battle
+#   const GIVES_WAY := ["some_value"]   # words that tell that another optimization mod changes the same, see beside.gd
 #   const LAYERS := {"res://scripts/a.gd": "layers/a.gd"}   # optional: our script on top of the game's, for new nodes
 #                                               (parts that want the same script share one file)
 #   func start(tools) -> String:   # "" or why it can't run; change the game only through tools.put
@@ -22,6 +23,7 @@ extends Node
 # they would be without the mod. No part uses a layer yet.
 #
 # A part whose NEEDS aren't all there stays off, so a game update can't break a battle.
+# A part also stops when another mod changes one of the switches it has set. The other mod's value stays.
 
 const LOOK_EVERY := 0.5
 
@@ -36,6 +38,8 @@ var _twin: GDScript
 var _wait := 0.0
 var _again := true   # parts for the next battle have to decide again
 var _online_on := true   # the player's switch for online battles
+var _beside              # beside.gd: the other optimization mod that goes first
+var _first := true       # the player's switch for that
 
 
 func _mod_init(the_api) -> void:
@@ -43,12 +47,19 @@ func _mod_init(the_api) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var tools_script: GDScript = api.load_script("tools.gd")
 	_twin = api.load_script("twin.gd")
-	if tools_script == null or _twin == null:
+	var beside_script: GDScript = api.load_script("beside.gd")
+	if tools_script == null or _twin == null or beside_script == null:
 		return
+	_beside = beside_script.new()
 	_online_on = bool(api.register_setting("online", {
 		"type": "bool", "label": "Also in online battles", "default": true,
 		"description": "Works whether you host or join, and the other players don't need the mod. Its gain was measured in solo battles only. Turn it off to play online without it.",
 		"callback": _switch_online,
+	}))
+	_first = bool(api.register_setting("beside", {
+		"type": "bool", "label": "Let Defilade FPS Optimizer go first", "default": true,
+		"description": "If you use that mod too and both change the same thing, Smoothbore leaves it to that mod. Everything else of Smoothbore stays on. Changes nothing if you don't have it.",
+		"callback": _switch_first,
 	}))
 	var files := DirAccess.get_files_at(api.mod_dir.path_join("parts"))
 	files.sort()
@@ -57,9 +68,9 @@ func _mod_init(the_api) -> void:
 			_add(file.get_basename(), api.load_script("parts/" + file), tools_script)
 	api.on("match_started", func(_game): look())
 	api.on("match_ended", func(_game): look())
-	api.get_se().mods_changed.connect(_decide_again)
+	api.get_se().mods_changed.connect(_mods_changed)
 	get_tree().node_added.connect(_layer)
-	look.call_deferred()
+	_mods_changed.call_deferred()
 
 
 func _add(id: String, script: GDScript, tools_script: GDScript) -> void:
@@ -87,6 +98,52 @@ func _set_on(id: String, value: Variant) -> void:
 	parts[id]["on"] = value != "Off" if value is String else bool(value)
 
 
+func _mods_changed() -> void:
+	if api == null:
+		return
+	_beside.look(api.get_se())
+	_tell()
+	_decide_again()
+
+
+# With a version of the other mod that nobody compared, or where we step back: once for each version.
+func _tell() -> void:
+	if _beside.version == "":
+		return
+	var back := PackedStringArray()
+	for id in parts:
+		var why: String = _beside.clash(parts[id]["part"])
+		if why != "" and parts[id]["on"]:
+			back.append("%s (%s)" % [parts[id]["part"].LABEL, why])
+	var text := "%s %s is on too. " % [_beside.NAME, _beside.version]
+	if not _beside.known():
+		text += "Smoothbore hasn't been compared with this version, only with %s. " % ", ".join(_beside.COMPARED)
+	if back.is_empty():
+		text += "Nothing in it touches what Smoothbore changes, so both run."
+	elif _first:
+		text += "It goes first, so this part of Smoothbore stays off: %s. You can change that under F9." % ", ".join(back)
+	else:
+		text += "You chose to keep Smoothbore's part on: %s." % ", ".join(back)
+	api.log_info(text)
+	# Only in the window: the battle's own process has older settings, and saving would bring those back.
+	if (_beside.known() and back.is_empty()) or DisplayServer.get_name() == "headless" \
+			or str(api.get_setting("beside_told", "")) == text:
+		return
+	api.set_setting("beside_told", text)
+	if api.has_method("notify"):
+		api.notify(text, "info", 12.0)
+
+
+func _switch_first(value: Variant) -> void:
+	_first = bool(value)
+	_decide_again()
+
+
+# Whether the other mod goes first with what this part changes.
+func _gives_way(it: Dictionary) -> bool:
+	return _first and _beside.clash(it["part"]) != ""
+
+
 func _decide_again() -> void:
 	_again = true
 	look()
@@ -111,7 +168,7 @@ func _layer(node: Node) -> void:
 	for id in parts:
 		var it: Dictionary = parts[id]
 		var file: String = it["part"].LAYERS.get(script.resource_path, "") if "LAYERS" in it["part"] else ""
-		if file == "" or it["broken"] or not (it["on"] or id in ahead) or (_online() and not _fits_online(it)):
+		if file == "" or it["broken"] or not (it["on"] or id in ahead) or (_online() and not _fits_online(it)) or _gives_way(it):
 			continue
 		if not _layers.has(script.resource_path):
 			# A part that lacks something isn't worth a changed script.
@@ -174,6 +231,12 @@ func look() -> void:
 			# Off for as long as the game runs. The game's own way took over at the first difference.
 			it["broken"] = true
 			api.log_error("%s: gave another answer than the game, so it's off. %s" % [id, it["tools"].twin.notes])
+		var lost: String = it["tools"].lost() if it["state"] == "running" else ""
+		if lost != "":
+			# Two mods taking turns with one switch would help nobody. Tried again in the next battle.
+			_undo(it)
+			it["state"] = "refused"
+			api.log_warn("%s: off for this battle, because another mod or the game has changed %s." % [id, lost])
 		var early: bool = "NEXT_BATTLE" in it["part"]
 		if early and battle:
 			continue
@@ -181,7 +244,8 @@ func look() -> void:
 			# Also puts right what a crash left behind.
 			_undo(it)
 			it["state"] = "off"
-		var want: bool = (battle or early) and it["on"] and not it["broken"] and (not online or _fits_online(it))
+		var want: bool = (battle or early) and it["on"] and not it["broken"] and (not online or _fits_online(it)) \
+				and not _gives_way(it)
 		if want and it["state"] == "off":
 			_start(id, it)
 		elif not want and it["state"] != "off":
@@ -226,8 +290,8 @@ func stop_all() -> void:
 
 func _mod_unload() -> void:
 	stop_all()
-	if api != null and api.get_se().mods_changed.is_connected(_decide_again):
-		api.get_se().mods_changed.disconnect(_decide_again)
+	if api != null and api.get_se().mods_changed.is_connected(_mods_changed):
+		api.get_se().mods_changed.disconnect(_mods_changed)
 		get_tree().node_added.disconnect(_layer)
 	for id in parts:
 		parts[id]["tools"].api = null

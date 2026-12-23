@@ -45,6 +45,9 @@ Good to know
   A real online match hasn't been tried yet. To play online without it, press F9 and turn off
   "Also in online battles".
 - It writes nothing into saved battles. Saving and loading worked (one try each with 22 and 300 men).
+- You can use Defilade FPS Optimizer by P3LAY too. Where both change the same thing, Smoothbore leaves it
+  to that mod (there is a switch under F9). Its versions 1.1.2 and 1.1.3 change nothing that Smoothbore
+  changes. With another version, Smoothbore looks and tells you once. Not tried together in the real game yet.
 - If a game update removes something it needs, it stays off and says so in DefiladeSE's log.
 - Made for Defilade 0.1.261.
 - Free software under the GNU GPL, version 3 only. The text is in LICENSE.

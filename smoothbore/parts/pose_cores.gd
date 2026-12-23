@@ -9,6 +9,7 @@ const ONLINE := true
 const CREW := "res://scripts/units/pose_crew.gd"
 const SOLDIER := "res://scripts/units/soldier.gd"
 const NEEDS := {CREW: ["on", "sets_on"], SOLDIER: ["crate_crew_on", "ktake_crew_on"]}
+const GIVES_WAY := ["sets_on", "crate_crew_on", "ktake_crew_on", "pose_crew.gd", "PoseCrew"]
 
 
 func start(tools) -> String:

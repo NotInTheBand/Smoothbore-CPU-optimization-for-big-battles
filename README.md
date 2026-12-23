@@ -35,6 +35,16 @@ A step is one drawn frame and the battle moments that belong to it. Your numbers
 
 The mod is the folder [`smoothbore`](smoothbore), which goes into the game's `mods` folder. Under F9 you can switch it off and on. If a game update removes something it needs, it stays off and says so in DefiladeSE's log.
 
+## Together with Defilade FPS Optimizer
+
+You can have [Defilade FPS Optimizer](https://www.nexusmods.com/defilade/mods/106) by P3LAY installed too. If both mods would change the same thing, Smoothbore leaves it to that one, and the rest of Smoothbore stays on. F9 has a switch for this.
+
+- Compared with its versions 1.1.2 and 1.1.3: they change nothing that Smoothbore changes, so both run completely.
+- Smoothbore looks into the version you really have each time. With one we haven't compared, it tells you once whether anything had to step back. It never refuses to run.
+- Tried together in a small test program, not in the real game yet. How much the two save together isn't measured.
+
+If any other mod changes one of the same switches during a battle, Smoothbore stops using that part until the next battle.
+
 ## Ideas and questions
 
 Open an [issue](https://github.com/NotInTheBand/Smoothbore-CPU-optimization-for-big-battles/issues). Your processor, the number of men and the kind of battle help most.

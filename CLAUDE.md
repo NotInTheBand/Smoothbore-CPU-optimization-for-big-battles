@@ -24,6 +24,7 @@ A release, a tag, a download, or a page anywhere else needs the user's yes each 
   - `parts/`: one file for each optimization, with its own switch under F9.
   - `tools.gd`: what a part changes the game with, so that it can be put back.
   - `twin.gd`: compares our way of working something out with the game's own, bit for bit.
+  - `beside.gd`: lets another optimization mod go first, Defilade FPS Optimizer (Nexus Mods 106). See "Beside other mods".
 - `CPU-FIXES.md`: every fix, with its numbers and state, for players. Update it with every new result.
 - `README-players.txt`: becomes `README.txt` in the zip.
 - `pack.py`: makes the zip in `build/`, which isn't committed.
@@ -33,7 +34,18 @@ A release, a tag, a download, or a page anywhere else needs the user's yes each 
 godot --headless --script dev/tests/twin.gd
 ```
 
-Run it with Godot 4.7 before pushing. 22 lines have to say `ok`.
+- `dev/tests/beside.gd`: Smoothbore beside a made-up other mod. Run it the same way.
+
+Run both with Godot 4.7 before pushing. 22 lines of the first and 20 of the second have to say `ok`.
+
+## Beside other mods
+
+The user wants people to be able to use Defilade FPS Optimizer together with ours. Where both change the same thing, that mod goes first (December 2026).
+
+- Every part needs `GIVES_WAY`: the words in the other mod's scripts that would mean it touches the same thing. Use names of switches and scripts that are rare enough not to turn up by chance.
+- `beside.gd` looks for them in the installed version, whatever its number. `COMPARED` only decides whether the player hears that nobody compared this version. Never refuse to run, only step back and say so.
+- When a new version of that mod comes out: read what changed, run Smoothbore with it, then add its number to `COMPARED` and to `README.md` and `README-players.txt`. Never commit its code, and tell the user, not the public, about faults in it.
+- For all mods: a part stops for the rest of the battle once somebody else changes a switch it has set (`lost` in `tools.gd`). Don't set it again, or two mods would take turns.
 
 ## Rules for the mod
 
