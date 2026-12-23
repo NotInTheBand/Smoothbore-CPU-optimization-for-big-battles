@@ -40,6 +40,8 @@ var _again := true   # parts for the next battle have to decide again
 var _online_on := true   # the player's switch for online battles
 var _beside              # beside.gd: the other optimization mod that goes first
 var _first := true       # the player's switch for that
+var _to_tell := ""       # a message that waits until DefiladeSE can show it
+var _window := DisplayServer.get_name() != "headless"
 
 
 func _mod_init(the_api) -> void:
@@ -108,6 +110,7 @@ func _mods_changed() -> void:
 
 # With a version of the other mod that nobody compared, or where we step back: once for each version.
 func _tell() -> void:
+	_to_tell = ""
 	if _beside.version == "":
 		return
 	var back := PackedStringArray()
@@ -126,12 +129,19 @@ func _tell() -> void:
 		text += "You chose to keep Smoothbore's part on: %s." % ", ".join(back)
 	api.log_info(text)
 	# Only in the window: the battle's own process has older settings, and saving would bring those back.
-	if (_beside.known() and back.is_empty()) or DisplayServer.get_name() == "headless" \
-			or str(api.get_setting("beside_told", "")) == text:
+	if _window and not (_beside.known() and back.is_empty()) and str(api.get_setting("beside_told", "")) != text:
+		_to_tell = text
+
+
+# DefiladeSE loads the mods before the menu that draws messages, and drops a message that comes too early.
+func _show() -> void:
+	var se = api.get_se()
+	if not api.has_method("notify") or api.get_game() == null \
+			or (se.has_signal("toast_requested") and se.get_signal_connection_list("toast_requested").is_empty()):
 		return
-	api.set_setting("beside_told", text)
-	if api.has_method("notify"):
-		api.notify(text, "info", 12.0)
+	api.notify(_to_tell, "info", 12.0)
+	api.set_setting("beside_told", _to_tell)
+	_to_tell = ""
 
 
 func _switch_first(value: Variant) -> void:
@@ -220,6 +230,8 @@ func look() -> void:
 	_wait = 0.0
 	if api == null:
 		return
+	if _to_tell != "":
+		_show()
 	var battle: bool = api.is_in_match()
 	var online: bool = battle and _online()
 	var again := _again and not battle

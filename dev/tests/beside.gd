@@ -3,6 +3,7 @@ extends SceneTree
 # Everything here is made up: DefiladeSE, the other mod and the game's switches.
 class Se extends Node:
 	signal mods_changed
+	signal toast_requested(text: String)
 	var mods := {}
 
 
@@ -24,6 +25,7 @@ class Api extends RefCounted:
 	func get_game() -> Node: return se
 	func is_in_match() -> bool: return battle
 	func is_online_mp() -> bool: return false
+	func notify(text: String, _kind: String, _seconds: float) -> void: se.toast_requested.emit(text)
 	func log_info(text: String) -> void: lines.append(text)
 	func log_warn(text: String) -> void: lines.append(text)
 	func log_error(text: String) -> void: lines.append(text)
@@ -89,6 +91,26 @@ func _run() -> void:
 	api.se.mods_changed.emit()
 	expect("switched off again: it runs", true)
 
+	# DefiladeSE drops a message that comes before its menu.
+	var shown := []
+	_start({}, "9.0", "x.set(\"other\", 2)", "", "", "loaded", true)
+	expect("a message waits while nothing can show it, and isn't remembered as told", true, "", not api.saved.has("beside_told"))
+	api.se.toast_requested.connect(func(line): shown.append(line))
+	mod.look()
+	mod.look()
+	api.se.mods_changed.emit()
+	mod.look()
+	expect("then it comes once", true, "", shown.size() == 1 and "with this version" in shown[0])
+	var saved := api.saved
+	_start(saved, "9.0", "x.set(\"other\", 2)", "", "", "loaded", true)
+	api.se.toast_requested.connect(func(line): shown.append(line))
+	mod.look()
+	expect("and not at the next start", true, "", shown.size() == 1)
+	_start(saved, "9.1", "x.set(\"other\", 2)", "", "", "loaded", true)
+	api.se.toast_requested.connect(func(line): shown.append(line))
+	mod.look()
+	expect("but again for another version", true, "", shown.size() == 2)
+
 	_start({}, "")
 	switches.set("a_switch", false)
 	mod.look()
@@ -112,7 +134,7 @@ func _run() -> void:
 
 
 # A battle with our mod and the other one: its version ("" for none), its script, and one more file.
-func _start(saved: Dictionary, version: String, body := "pass", more := "", text := "", status := "loaded") -> void:
+func _start(saved: Dictionary, version: String, body := "pass", more := "", text := "", status := "loaded", window := false) -> void:
 	if is_instance_valid(mod):
 		mod.free()
 		api.se.free()
@@ -129,6 +151,7 @@ func _start(saved: Dictionary, version: String, body := "pass", more := "", text
 	if version != "":
 		api.se.mods["defilade_fps_optimizer"] = {"status": status, "dir": FOLDER, "manifest": {"version": version}}
 	mod = api.load_script("main.gd").new()
+	mod._window = window
 	root.add_child(mod)
 	mod._mod_init(api)
 	mod.parts.clear()   # the real ones need the game
@@ -156,8 +179,8 @@ func _clean(folder: String) -> void:
 		DirAccess.remove_absolute(folder.path_join(inner))
 
 
-func expect(what: String, on: bool, said := "") -> void:
-	var good: bool = switches.get("a_switch") == on and (said == "" or api.lines.any(func(line): return said in line))
+func expect(what: String, on: bool, said := "", also := true) -> void:
+	var good: bool = switches.get("a_switch") == on and also and (said == "" or api.lines.any(func(line): return said in line))
 	print("%s %s" % ["ok  " if good else "FAIL", what])
 	if not good:
 		wrong += 1

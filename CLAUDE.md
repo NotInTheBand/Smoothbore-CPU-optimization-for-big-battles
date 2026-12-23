@@ -36,7 +36,7 @@ godot --headless --script dev/tests/twin.gd
 
 - `dev/tests/beside.gd`: Smoothbore beside a made-up other mod. Run it the same way.
 
-Run both with Godot 4.7 before pushing. 22 lines of the first and 20 of the second have to say `ok`.
+Run both with Godot 4.7 before pushing. 22 lines of the first and 24 of the second have to say `ok`.
 
 ## Beside other mods
 
@@ -45,6 +45,7 @@ The user wants people to be able to use Defilade FPS Optimizer together with our
 - Every part needs `GIVES_WAY`: the words in the other mod's scripts that would mean it touches the same thing. Use names of switches and scripts that are rare enough not to turn up by chance.
 - `beside.gd` looks for them in the installed version, whatever its number. `COMPARED` only decides whether the player hears that nobody compared this version. Never refuse to run, only step back and say so.
 - When a new version of that mod comes out: read what changed, run Smoothbore with it, then add its number to `COMPARED` and to `README.md` and `README-players.txt`. Never commit its code, and tell the user, not the public, about faults in it.
+- DefiladeSE loads mods before the menu that draws messages. So a message waits in `_to_tell` until something can show it, and only then counts as told.
 - For all mods: a part stops for the rest of the battle once somebody else changes a switch it has set (`lost` in `tools.gd`). Don't set it again, or two mods would take turns.
 
 ## Rules for the mod
