@@ -1,0 +1,9 @@
+{
+	"id": "smoothbore",
+	"name": "Smoothbore",
+	"version": "0.1.0",
+	"author": "NotInTheBand",
+	"description": "CPU optimization for big battles. Doesn't change how a battle plays.",
+	"priority": 200,
+	"entry": "main.gd"
+}

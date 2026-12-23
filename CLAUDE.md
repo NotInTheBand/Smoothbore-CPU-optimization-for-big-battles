@@ -1,0 +1,62 @@
+# Smoothbore
+
+A mod for the Steam game Defilade that lowers the processor load of big single-player battles. Subtitle: "CPU optimization for big battles". The user chose the name.
+
+**State (December 2026): being tested, not published.** The one part in it was measured in the real game under the mod's older name. Saving and loading with it hasn't been tried, and neither has the zip from this repository.
+
+GitHub (`NotInTheBand/Smoothbore-CPU-optimization-for-big-battles`, branch `main`) is the source of truth for what players get. Work on a branch and open a pull request.
+
+## This repository is public
+
+Never commit any of these, or put them in an issue or pull request:
+
+- Anything from inside the game's files: code, data, or descriptions of how it works inside. The only names from the game allowed here are those the mod itself has to call.
+- The tools and tests that are kept private: the measuring mod, the made-up game for tests, and unfinished parts.
+- Faults of the game, DefiladeSE or other people's mods. Tell the user, who decides whom to tell.
+- The user's private email address. Commit with a GitHub noreply address. Merging on GitHub writes the account's address into the commit unless "Keep my email addresses private" is on, so check that first.
+
+A release, a tag, a download, or a page anywhere else needs the user's yes each time.
+
+## Layout
+
+- `smoothbore/`: the mod, exactly as players copy it into `mods`. The folder's name has to match the `id` in `mod.json`, and DefiladeSE keeps the player's settings under that id, so don't change it after publishing.
+  - `main.gd`: switches the parts on in a battle and puts everything back afterwards. Its top says how to write a part.
+  - `parts/`: one file for each optimization, with its own switch under F9.
+  - `tools.gd`: what a part changes the game with, so that it can be put back.
+  - `twin.gd`: compares our way of working something out with the game's own, bit for bit.
+- `CPU-FIXES.md`: every fix, with its numbers and state, for players. Update it with every new result.
+- `README-players.txt`: becomes `README.txt` in the zip.
+- `pack.py`: makes the zip in `build/`, which isn't committed.
+- `dev/tests/twin.gd`: plants mistakes that `twin.gd` has to find. It needs nothing from the game:
+
+```
+godot --headless --script dev/tests/twin.gd
+```
+
+Run it with Godot 4.7 before pushing. 22 lines have to say `ok`.
+
+## Rules for the mod
+
+From the user:
+
+- The battle plays out exactly as without the mod, and no animation that a player can see goes. No graphics or VRAM work.
+- Spread the load over more cores where possible.
+- Aim for averages that are higher every time, not a single good number.
+
+Following from those:
+
+- A part ships only with a measured gain of its own in several real battles, and without a single difference from the game.
+- A part that works something out itself goes through `twin.gd`. A part that only turns on a switch of the game runs the game's own code.
+- Change the game only through `tools.put`. List every name a part needs in `NEEDS`, so that it stays off if an update removed one.
+- Nothing runs in an online battle.
+- Never draw from the game's shared random numbers in a part.
+- No `class_name` and no `preload`: DefiladeSE loads the scripts from text.
+- Say only what was measured, on what and how often. Mark estimates as estimates. The numbers in `README.md`, `README-players.txt` and `CPU-FIXES.md` have to agree.
+
+## Version
+
+It stays 0.1.0 until it's published. After that, take the smallest step each time (0.1.1, then 0.1.2). The middle and first number go up only when the user says so.
+
+## Licence
+
+GPL 3.0 only (the user's choice, December 2026). `smoothbore/LICENSE` is a copy of `LICENSE`, because players get only that folder. Don't add code from others unless its licence allows it here, and name it in the README.

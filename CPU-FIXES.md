@@ -1,0 +1,137 @@
+# All CPU fixes in Smoothbore
+
+Everything we built, tested or turned down to make big Defilade battles lighter on the processor. Last updated 23 December 2026, for Defilade 0.1.261.
+
+## How to read this
+
+The rule for every fix: the battle has to play out exactly as it would without it, and no animation you can see may go. A fix that can't show both stays out, however fast it is.
+
+- **Measured** means timed in the real game, on one PC (400 men, 200 a side), with the fix switched on and off within the same battle.
+- **Tested outside the game** means that it ran in a small test program. Times from there only show the direction.
+- **Estimated** means worked out from other measurements. Don't count on it.
+- A **step** is one round of the game's work: one drawn frame and the battle moments that belong to it. In a battle of 400 men on our PC it took about 76 to 100 thousandths of a second (ms). Shorter steps mean more frames and less slow motion.
+- "No clear gain" means that the difference was no larger than what chance alone gives.
+
+All fixes are for single player. In online battles they do nothing.
+
+## In the mod
+
+### Animate men in trenches and behind cover on all cores
+- **What it does:** Defilade already animates most men on all processor cores. This turns on the game's own switches that do the same for men in trenches, behind cover or carrying crates.
+- **Saves:** trench battle, 13% of each step (measured, 7 battles, likely between 8 and 17%). Open ground, no clear gain (6 battles, +0.7%).
+- **Same battle?** Yes, as far as checked. The game compared 17,150 poses with the ones made on a single core: none differed because of the other cores. Every animation stays.
+- **State:** in the mod, on by default. Still to do: saving and loading a real battle with it, and more close-up pictures.
+
+## Built and tried in the real game, but not in the mod
+
+### Men who wait their turn ask only once
+- **What it does:** men take turns to look around and to think. This leaves out repeated requests from those who already wait.
+- **Saves:** no clear gain on open ground (measured, 6 battles, +3.6%).
+- **Same battle?** Yes: 98,651 comparisons in three real battles, no difference.
+- **State:** left out until it shows a gain of its own.
+
+### Look at the likeliest enemy first before a rescue
+- **What it does:** before a squad fetches a wounded man, it matters which enemies could see him. This begins with the ones who saw him last time.
+- **Saves:** no gain (measured, 5 battles, -1.3%). It could answer only about one question in nine.
+- **Same battle?** Yes: 4,533 comparisons in three real battles, no difference.
+- **State:** dropped. "Shorter rescue check" below replaces it.
+
+### Skip a count that nothing uses
+- **What it does:** this leaves out a small, regular count for men in cover that doesn't affect the battle.
+- **Saves:** no gain (measured, 5 battles, -0.6%).
+- **Same battle?** It should be. Our first check raised an alarm that looks like a fault of the check. A corrected check is being run.
+- **State:** left out.
+
+**All four together** saved 14.5% of each step in a trench (measured, 10 battles) and 4.8% on open ground (6 battles, not clear). In the trench, nearly all of that comes from the animation fix, and we can't show that the others add anything.
+
+## Being worked on
+
+None of these is in the mod or has run in a real battle yet.
+
+### Work out each man's height above the ground on all cores
+- **What it does:** this moves working out where a man's feet touch the ground to the core that animates him.
+- **Saves:** 0.5 to 1 ms of each step (estimated).
+- **Same battle?** No difference in 360,000 poses, tested outside the game.
+- **State:** waits for its test. A gain this small may be impossible to show, and then it stays out.
+
+### Less work for wounded men who lie still
+- **What it does:** this ends three checks for a wounded man early when they can't matter.
+- **Saves:** 0.6 to 0.9 ms of each step with 70 to 110 wounded (estimated). Nothing at the start of a battle.
+- **Same battle?** No difference in 12 random runs, tested outside the game.
+- **State:** a short measurement first has to show that it's worth it.
+
+### Shorter rescue check
+- **What it does:** a squad only needs to know whether anyone sees the wounded man, and whether one of them is calm enough to be a danger. This answers only those two questions.
+- **Saves:** at most about 0.4 ms in each battle moment (estimated).
+- **Same battle?** Same decisions in made-up battles, tested outside the game.
+- **State:** a two-minute count in the real game decides.
+
+### Choose cover without asking twice
+- **What it does:** this leaves out repeated questions while a man chooses his cover.
+- **Saves:** a third to more than half of one choice (tested outside the game). But choosing cover is a small part of a battle, so at most about 0.8% of each step (estimated). Towns and trenches would gain most.
+- **Same battle?** The same place was chosen in all 6,480 choices, tested outside the game.
+- **State:** a two-minute count in the real game decides.
+
+## Ideas that wait
+
+### Find trench places faster after a cave-in
+- **What it does:** when a trench caves in, this looks for a man's new place only near him.
+- **Saves:** a hitch, not a steady cost. 200 men and 1,000 places took 46 ms, and 1.8 ms with the fix (tested outside the game).
+- **Same battle?** No difference in 600 random battles, tested outside the game.
+- **State:** our first version sat in the wrong place and never ran in a real cave-in. It needs a new version, and only if cave-ins turn out to cost much.
+
+### Give the battle a program of its own
+- **What it does:** Defilade can run a single-player battle in a second process, so that the window stays smooth. With mods, it runs as one.
+- **Saves:** a much smoother window, but the battle itself is no faster. We have only a few seconds of measurement, so no number.
+- **Same battle?** The same rules, but not number for number.
+- **State:** on hold. Mods first have to be tried with it, one by one.
+
+### Mark where men are on the screen, on another core
+- **What it does:** this prepares a small helper picture for the graphics on another core.
+- **Saves:** 0.4 to 0.8 ms a frame (tested outside the game).
+- **Same battle?** Nothing in the battle reads it. The picture was the same in all 3,600 frames compared.
+- **State:** only if the game's own timing shows that it costs enough.
+
+### Animate men who change from one movement to another on all cores
+- **Saves:** hardly anything. Only 171 of 4,396 poses left on the main core were of this kind on open ground, and 76 in a trench (counted in the game).
+- **State:** written, not used.
+
+### Faster aim for vehicle gunners
+- **What it does:** this counts and measures less for the same choice of target.
+- **Saves:** 23 to 44% of one machine gunner's search (tested outside the game). It would matter only in battles full of vehicles.
+- **Same battle?** The same target in all 4,560 choices, tested outside the game.
+- **State:** not built. A battle with many vehicles has to be measured first.
+
+### Work out a sound once for everybody who hears it
+- **Saves:** about 0.5 ms in each battle moment under heavy fire (estimated).
+- **Same battle?** No difference in 10 random runs, tested outside the game.
+- **State:** on hold. It would repeat too much of the game's own code in the mod.
+
+## Dropped, although the battle would stay the same
+
+- **Moving the last 35 to 50 men to other cores.** Each reacts to what the one before him just did. Only 0.4 to 0.8 ms of each step could move safely.
+- **A bigger shortcut for wounded men.** It would save more than the version above, but it would mean repeating a large piece of the game's code.
+- **Asking on another core whether a man may be animated there.** At most 0.3 ms would be left.
+- **Remembering which lines of sight are blocked.** Looking it up took longer than asking again, and walls and vehicles change.
+- **Sharing one gunner's lines of sight between cores.** Slower: each piece of work is too small.
+- **Clearing out old enemies faster.** Our version was slower than the game's.
+- **Sorting men into map squares faster.** The same result, but only 0.2 ms of each step.
+- **Handing back results from other cores more cheaply.** About 0.5 ms, for a lot of risk.
+- **One table of vehicles for men to walk around.** Making the table costs what it saves.
+- **Sounds that skip a search for special sound areas.** Less than 0.1 ms.
+- **Pausing hidden panels and the minimap.** They already cost little.
+- **Taking dead men out of the physics or the animation.** They already cost next to nothing there.
+- **Our own compiled program code.** It would mean changing the running program, which we don't do.
+- **Effects, smoke, tracers, radar, generals and economy.** We looked through them. They are already built carefully, and we found nothing worth a fix.
+
+## Turned down, because they would change the battle or what you see
+
+- Fewer battle moments a second, or slow motion instead of catching up.
+- Men who look, think or search for a path less often, or see less far.
+- Simpler collisions, fewer wall checks for moving men, or another physics engine.
+- Fewer or simpler animations, also for men far away.
+- Fewer falling bodies, or no flying debris: debris can hit, and where a man falls matters for his rescue.
+- Letting fewer men hear a shot.
+- Looking around on several cores at once: men would miss each other's reports of the same moment.
+- Preparing animations a frame early: they would show where a man was, not where he is.
+- A short pause for vehicle gunners who see nobody: their guns would open fire up to 0.3 seconds later.
