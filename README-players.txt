@@ -38,6 +38,7 @@ Installing
 1. Install DefiladeSE: https://www.nexusmods.com/defilade/mods/3
 2. Put the folder "smoothbore" into the game's "mods" folder.
 3. It works from the next battle on. Press F9 to turn it off or on.
+   A change during a battle takes full effect with the next one.
 
 To remove it, delete the folder.
 
@@ -53,10 +54,9 @@ Good to know
   to that mod (there is a switch under F9). Its versions 1.1.2 and 1.1.3 change nothing that Smoothbore
   changes. With another version, Smoothbore looks and tells you once. Tried together with 1.1.3 in the
   real game, in a few short solo tries.
-- It has run in the real game with DefiladeSE 1.2.1. With 1.3.0 it was tried only in a small test program.
+- It has run in the real game with DefiladeSE 1.2.1 and 1.3.0.
 - DefiladeSE 1.3.0 can run a solo battle in a second program, which makes the window smoother. On its automatic
-  setting it does that only if every mod you use says that it works that way. Smoothbore doesn't say so yet,
-  so DefiladeSE keeps your solo battles in one program and names Smoothbore in a message.
+  setting it does that only if every mod you use says that it works that way, and Smoothbore does.
 - If a game update removes something it needs, it stays off and says so in DefiladeSE's log.
 - Made for Defilade 0.1.261.
 - Free software under the GNU GPL, version 3 only. The text is in LICENSE.

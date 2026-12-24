@@ -36,11 +36,11 @@ The same goes for a solo battle that runs in a second program.
 ## What it needs
 
 - Defilade on Steam. Made for version 0.1.261.
-- [Defilade Script Extender (DefiladeSE)](https://www.nexusmods.com/defilade/mods/3), which loads mods. Smoothbore has run in the real game with 1.2.1. With 1.3.0 it was tried only in a small test program so far.
+- [Defilade Script Extender (DefiladeSE)](https://www.nexusmods.com/defilade/mods/3), which loads mods. Smoothbore has run in the real game with 1.2.1 and 1.3.0.
 
-**DefiladeSE 1.3.0 can run a solo battle in a second program,** which makes the window smoother. On its automatic setting it does that only if every mod you use says that it works that way. Smoothbore doesn't say so yet, because we haven't tried it in the real game. Until then DefiladeSE keeps your solo battles in one program and names Smoothbore in a message.
+**DefiladeSE 1.3.0 can run a solo battle in a second program,** which makes the window smoother. On its automatic setting it does that only if every mod you use says that it works that way, and Smoothbore does.
 
-The mod is the folder [`smoothbore`](smoothbore), which goes into the game's `mods` folder. Under F9 you can switch it off and on. If a game update removes something it needs, it stays off and says so in DefiladeSE's log.
+The mod is the folder [`smoothbore`](smoothbore), which goes into the game's `mods` folder. Under F9 you can switch it off and on. A change during a battle takes full effect with the next one, because the battle may run in a second program. If a game update removes something it needs, it stays off and says so in DefiladeSE's log.
 
 ## Together with Defilade FPS Optimizer
 

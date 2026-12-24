@@ -104,7 +104,7 @@ None of these is in the mod. Unless it says otherwise, none has run in a real ba
 - **What it does:** Defilade can run a single-player battle in a second program, so that the window stays smooth. With mods, it ran as one until DefiladeSE 1.3.0.
 - **Saves:** a much smoother window. Measured with 500 men and 120 vehicles, two battles each: 21 and 29 pictures a second, against 4 to 5 in one program. The battle's speed was not clearly different. This is the game's own doing, not Smoothbore's.
 - **Same battle?** The same rules, but not number for number.
-- **State:** not needed in Smoothbore any more. DefiladeSE 1.3.0 does it by itself if every mod in use says that it works that way. Smoothbore will say so once we have tried it in the real game.
+- **State:** not needed in Smoothbore any more. DefiladeSE 1.3.0 does it by itself if every mod in use says that it works that way. Smoothbore does.
 
 ### Animate men who change from one movement to another on all cores
 - **Saves:** hardly anything. Only 171 of 4,396 poses left on the main core were of this kind on open ground, and 76 in a trench (counted in the game).
