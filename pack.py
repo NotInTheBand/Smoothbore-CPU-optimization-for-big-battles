@@ -34,5 +34,8 @@ if path.exists():
     sys.exit(f"{path} is there already. Move it away first, so that a zip somebody tried never changes unnoticed.")
 with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
     for name in sorted(files):
-        z.writestr(f"{MOD.name}/{name}", files[name])
+        # A fixed date, so that the same files always make the same zip.
+        entry = zipfile.ZipInfo(f"{MOD.name}/{name}", (2026, 1, 1, 0, 0, 0))
+        entry.compress_type, entry.create_system, entry.external_attr = zipfile.ZIP_DEFLATED, 3, 0o644 << 16
+        z.writestr(entry, files[name])
 print(path)

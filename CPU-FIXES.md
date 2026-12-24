@@ -1,6 +1,6 @@
 # All CPU fixes in Smoothbore
 
-Everything we built, tested or turned down to make big Defilade battles lighter on the processor. Last updated 23 December 2026, for Defilade 0.1.261.
+Everything we built, tested or turned down to make big Defilade battles lighter on the processor. Last updated 24 December 2026, for Defilade 0.1.261.
 
 ## How to read this
 
@@ -14,13 +14,13 @@ The rule for every fix: the battle has to play out exactly as it would without i
 
 The fix in the mod is made to work in online battles too, whether you host or join, and the other players don't need it. Tried in two matches between two copies of the game on one PC, once with the mod only at the host and once only at the joining player, switched off and on on the way. Host and joining player saw the same number of men, at most 5 and 1 apart, and all orders of the joining player were taken. No gain was measured there. A match between two players over the internet hasn't been tried yet. A switch turns it off for online battles only.
 
-**Working online doesn't mean a faster battle online.** Unless it says otherwise, all times here come from solo battles in one program, which is how they run with DefiladeSE. When you host a match, Defilade usually runs the battle in a second program. The fix in the mod should make your own picture smoother then, but the battle itself runs at the same speed, so orders don't arrive sooner.
+**Working online doesn't mean a faster battle online.** Unless it says otherwise, all times here come from solo battles in one program, which is how they run with DefiladeSE up to 1.2.1. When you host a match, Defilade usually runs the battle in a second program. The fix in the mod should make your own picture smoother then, but the battle itself runs at the same speed, so orders don't arrive sooner. The same goes for a solo battle in a second program, which DefiladeSE 1.3.0 makes possible.
 
 ## In the mod
 
 ### Animate men in trenches and behind cover on all cores
 - **What it does:** Defilade already animates most men on all processor cores. This turns on the game's own switches that do the same for men in trenches, behind cover or carrying crates.
-- **Saves:** solo trench battle, 13% of each step (measured, 7 battles, likely between 8 and 17%). Solo battle on open ground, no clear gain (6 battles, +0.7%). Set up like a hosted match, without a second player: about 16% less time for each picture in the host's window (measured, 2 trench battles with about 400 men and 10 vehicles, likely between 6 and 26%), and no difference in the battle's speed beyond about 4% either way.
+- **Saves:** solo trench battle, 13% of each step (measured, 7 battles, likely between 8 and 17%). Solo battle on open ground, no clear gain (6 battles, +0.7%). With the battle in a second program, as in a hosted match, but without a second player: about 16% less time for each picture in the host's window (measured, 2 trench battles with about 400 men and 10 vehicles, likely between 6 and 26%), and no difference in the battle's speed beyond about 4% either way.
 - **Same battle?** Yes, as far as checked. The game compared 17,150 poses with the ones made on a single core: none differed because of the other cores. Every animation stays.
 - **State:** in the mod, on by default. Saving and loading worked with 22 and with 300 men, and the save also loads and runs without the mod (one try each). Still to do: a match between two players over the internet, and more close-up pictures.
 
@@ -65,8 +65,8 @@ None of these is in the mod. Unless it says otherwise, none has run in a real ba
 ### Faster target search for vehicles
 - **What it does:** when a tank or a machine gun on a vehicle looks for a target, this compares only men who are close together, and finds the same groups.
 - **Saves:** not measured. It can matter only in battles with many vehicles and many men close together.
-- **Same battle?** The same target in all 2,144 searches, tested outside the game. In the game, tank guns gave the same result in 2,561 of 2,562 searches. The one difference points to a fault in the check, which is corrected.
-- **State:** the check has to be repeated without any difference, with machine guns too, before its speed is measured. This is work that the battle itself does, so unlike the animation fixes it could also help a match you host.
+- **Same battle?** The same target in all 2,144 searches, tested outside the game. In the game, no difference in 18,203 searches of tank guns and machine guns, in one battle with vehicles of many kinds. An earlier try had one difference in 2,562, which pointed to a fault in the check. That fault is corrected.
+- **State:** its speed has to be measured next. This is work that the battle itself does, so unlike the animation fixes it could also help a match you host.
 
 ### Work out each man's height above the ground on all cores
 - **What it does:** this moves working out where a man's feet touch the ground to the core that animates him.
@@ -101,10 +101,10 @@ None of these is in the mod. Unless it says otherwise, none has run in a real ba
 - **State:** our first version sat in the wrong place and never ran in a real cave-in. It needs a new version, and only if cave-ins turn out to cost much.
 
 ### Give the battle a program of its own
-- **What it does:** Defilade can run a single-player battle in a second process, so that the window stays smooth. With mods, it runs as one.
-- **Saves:** a much smoother window, but the battle itself is no faster. We have only a few seconds of measurement, so no number.
+- **What it does:** Defilade can run a single-player battle in a second program, so that the window stays smooth. With mods, it ran as one until DefiladeSE 1.3.0.
+- **Saves:** a much smoother window. Measured with 500 men and 120 vehicles, two battles each: 21 and 29 pictures a second, against 4 to 5 in one program. The battle's speed was not clearly different. This is the game's own doing, not Smoothbore's.
 - **Same battle?** The same rules, but not number for number.
-- **State:** on hold. Mods first have to be tried with it, one by one.
+- **State:** not needed in Smoothbore any more. DefiladeSE 1.3.0 does it by itself if every mod in use says that it works that way. Smoothbore does.
 
 ### Animate men who change from one movement to another on all cores
 - **Saves:** hardly anything. Only 171 of 4,396 poses left on the main core were of this kind on open ground, and 76 in a trench (counted in the game).

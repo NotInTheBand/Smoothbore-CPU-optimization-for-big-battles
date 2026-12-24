@@ -2,7 +2,7 @@
 
 A mod for the Steam game Defilade that lowers the processor load of big battles. Subtitle: "CPU optimization for big battles". The user chose the name.
 
-**State (December 2026): being tested, not published.** The one part in it was measured in the real game under the mod's older name. Version 0.1.0 with this code and name has run there too, in a solo trench battle of 400 men, without script errors. Saving and loading worked with 22 and 300 men. The host's side was measured with two programs and no second player. Two matches between two copies on one PC passed, with the mod only at the host and only at the joining player. A match between two players over the internet hasn't been tried.
+**State (December 2026): being tested, not published.** The one part in it was measured in the real game under the mod's older name. Version 0.1.0 with this code and name has run there too, in a solo trench battle of 400 men, without script errors. Saving and loading worked with 22 and 300 men. The host's side was measured with two programs and no second player. Two matches between two copies on one PC passed, with the mod only at the host and only at the joining player. All of that was with DefiladeSE 1.2.1. With 1.3.0 a five-minute solo battle of 300 men in two programs passed. A match between two players over the internet hasn't been tried.
 
 GitHub (`NotInTheBand/Smoothbore-CPU-optimization-for-big-battles`, branch `main`) is the source of truth for what players get. Work on a branch and open a pull request.
 
@@ -27,6 +27,7 @@ A release, a tag, a download, or a page anywhere else needs the user's yes each 
   - `beside.gd`: lets another optimization mod go first, Defilade FPS Optimizer (Nexus Mods 106). See "Beside other mods".
 - `CPU-FIXES.md`: every fix, with its numbers and state, for players. Update it with every new result.
 - `README-players.txt`: becomes `README.txt` in the zip.
+- `CHANGELOG.md`: what players notice, newest first, for the Nexus page and the release.
 - `pack.py`: makes the zip in `build/`, which isn't committed.
 - `dev/tests/twin.gd`: plants mistakes that `twin.gd` has to find. It needs nothing from the game:
 
@@ -47,6 +48,13 @@ The user wants people to be able to use Defilade FPS Optimizer together with our
 - When a new version of that mod comes out: read what changed, run Smoothbore with it, then add its number to `COMPARED` and to `README.md` and `README-players.txt`. Never commit its code, and tell the user, not the public, about faults in it.
 - DefiladeSE loads mods before the menu that draws messages. So a message waits in `_to_tell` until something can show it, and only then counts as told.
 - For all mods: a part stops for the rest of the battle once somebody else changes a switch it has set (`lost` in `tools.gd`). Don't set it again, or two mods would take turns.
+
+## DefiladeSE 1.3.0
+
+- It runs a solo battle in a second program if every mod in use has `"battle_process": "works"` in its `mod.json`. Without the line everything works, but the player stays in one program and gets a message that names us.
+- Smoothbore has the line since its try in the real game with 1.3.0 passed. It is a promise: after a change to the mod, try both ways again.
+- F9 during a battle in a second program: with 1.3.0, switching the whole mod off stops it only in the window (seen in the real game). The battle's program goes on with it until the battle ends, and no harm came of it. So the texts say that a change during a battle takes full effect with the next one. Don't build a way around DefiladeSE for it.
+- The 13% is for one program. In a second program, solo or hosted, the 16% per picture counts.
 
 ## Rules for the mod
 

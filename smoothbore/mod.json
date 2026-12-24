@@ -5,5 +5,6 @@
 	"author": "NotInTheBand",
 	"description": "CPU optimization for big battles. Doesn't change how a battle plays.",
 	"priority": 200,
-	"entry": "main.gd"
+	"entry": "main.gd",
+	"battle_process": "works"
 }
