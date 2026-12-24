@@ -40,6 +40,7 @@ var _again := true   # parts for the next battle have to decide again
 var _online_on := true   # the player's switch for online battles
 var _beside              # beside.gd: the other optimization mod that goes first
 var _first := true       # the player's switch for that
+var _logged := ""        # what the log says about it. DefiladeSE can report the same change twice
 var _to_tell := ""       # a message that waits until DefiladeSE can show it
 var _window := DisplayServer.get_name() != "headless"
 
@@ -71,7 +72,9 @@ func _mod_init(the_api) -> void:
 	api.on("match_started", func(_game): look())
 	api.on("match_ended", func(_game): look())
 	api.get_se().mods_changed.connect(_mods_changed)
-	get_tree().node_added.connect(_layer)
+	# Asked for every node the game adds, so only if a part has something to do there.
+	if parts.values().any(func(it): return "LAYERS" in it["part"]):
+		get_tree().node_added.connect(_layer)
 	_mods_changed.call_deferred()
 
 
@@ -112,6 +115,7 @@ func _mods_changed() -> void:
 func _tell() -> void:
 	_to_tell = ""
 	if _beside.version == "":
+		_logged = ""
 		return
 	var back := PackedStringArray()
 	for id in parts:
@@ -127,7 +131,9 @@ func _tell() -> void:
 		text += "It goes first, so this part of Smoothbore stays off: %s. You can change that under F9." % ", ".join(back)
 	else:
 		text += "You chose to keep Smoothbore's part on: %s." % ", ".join(back)
-	api.log_info(text)
+	if text != _logged:
+		api.log_info(text)
+		_logged = text
 	# Only in the window: the battle's own process has older settings, and saving would bring those back.
 	if _window and not (_beside.known() and back.is_empty()) and str(api.get_setting("beside_told", "")) != text:
 		_to_tell = text
@@ -304,7 +310,8 @@ func _mod_unload() -> void:
 	stop_all()
 	if api != null and api.get_se().mods_changed.is_connected(_mods_changed):
 		api.get_se().mods_changed.disconnect(_mods_changed)
-		get_tree().node_added.disconnect(_layer)
+		if get_tree().node_added.is_connected(_layer):
+			get_tree().node_added.disconnect(_layer)
 	for id in parts:
 		parts[id]["tools"].api = null
 	parts.clear()

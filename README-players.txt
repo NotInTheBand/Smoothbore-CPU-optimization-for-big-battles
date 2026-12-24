@@ -18,7 +18,8 @@ ALL-CPU-FIXES.txt lists every fix we built or turned down, with what it saves an
 
 What to expect
 --------------
-Measured on one PC in solo battles of 400 men, with the mod switched on and off within the same battle:
+Measured on one PC in solo battles of 400 men, with the mod switched on and off within the same battle.
+Window and battle ran in one program, as they do with DefiladeSE up to 1.2.1:
 
 - Trench battle: 13% less time for each step of the game (7 battles, likely range 8 to 17%).
 - Open ground: no clear difference.
@@ -26,9 +27,10 @@ Measured on one PC in solo battles of 400 men, with the mod switched on and off 
 Your numbers will differ. Small battles gain little.
 
 If you host, your own picture should get smoother. The battle itself runs at the same speed, so orders
-don't arrive sooner. Measured in two trench battles set up like a hosted match, with about 400 men and
-10 vehicles but no second player: your window needed about 16% less time for each picture (likely range
-6 to 26%), and the battle's speed didn't change by more than about 4% either way.
+don't arrive sooner. Defilade usually runs a hosted battle in a second program. Measured that way in two
+trench battles with about 400 men and 10 vehicles, but no second player: your window needed about 16% less
+time for each picture (likely range 6 to 26%), and the battle's speed didn't change by more than about 4%
+either way. The same goes for a solo battle that runs in a second program.
 
 
 Installing
@@ -49,7 +51,12 @@ Good to know
 - It writes nothing into saved battles. Saving and loading worked (one try each with 22 and 300 men).
 - You can use Defilade FPS Optimizer by P3LAY too. Where both change the same thing, Smoothbore leaves it
   to that mod (there is a switch under F9). Its versions 1.1.2 and 1.1.3 change nothing that Smoothbore
-  changes. With another version, Smoothbore looks and tells you once. Not tried together in the real game yet.
+  changes. With another version, Smoothbore looks and tells you once. Tried together with 1.1.3 in the
+  real game, in a few short solo tries.
+- It has run in the real game with DefiladeSE 1.2.1. With 1.3.0 it was tried only in a small test program.
+- DefiladeSE 1.3.0 can run a solo battle in a second program, which makes the window smoother. On its automatic
+  setting it does that only if every mod you use says that it works that way. Smoothbore doesn't say so yet,
+  so DefiladeSE keeps your solo battles in one program and names Smoothbore in a message.
 - If a game update removes something it needs, it stays off and says so in DefiladeSE's log.
 - Made for Defilade 0.1.261.
 - Free software under the GNU GPL, version 3 only. The text is in LICENSE.
