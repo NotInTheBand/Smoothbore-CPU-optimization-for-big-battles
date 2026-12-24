@@ -73,6 +73,8 @@ Following from those:
 - A part runs in online battles only if it changes nothing for the other players, also those who don't have the mod (`ONLINE` in the part). `pose_cores` does, by reading the game's code and a try outside the game.
 - Never draw from the game's shared random numbers in a part.
 - No `class_name` and no `preload`: DefiladeSE loads the scripts from text.
+- A value read from the game can be an object that was deleted. In a release build, `v is Node` on it silently ends the function, and any call on it crashes. So ask `is_instance_valid(v)` first, or `typeof(v) == TYPE_OBJECT`. Only a release template shows this.
+- `twin.gd` still gets this wrong in `_flat` and `_keep`: a list with a deleted object counts as empty, which can hide a difference and empties the list. No part in the mod uses that code. Fix it, with a test in a release build, before one does.
 - The 13% is from solo battles in one program, so always say "solo" with it. For hosts, say that their own picture should get smoother and that the battle runs at the same speed. Never promise a faster battle or orders that arrive sooner. Measured in two trench battles with two programs and no second player: about 16% less time per picture (±10), battle speed +0.3% (±3.4).
 - Say only what was measured, on what and how often. Mark estimates as estimates. The numbers in `README.md`, `README-players.txt` and `CPU-FIXES.md` have to agree.
 
