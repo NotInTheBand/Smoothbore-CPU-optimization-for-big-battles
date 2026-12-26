@@ -14,6 +14,9 @@ about = json.loads((MOD / "mod.json").read_text(encoding="utf-8"))
 if about["id"] != MOD.name:
     sys.exit("The id in mod.json has to match the name of the mod's folder.")
 
+links = [p.relative_to(MOD).as_posix() for p in MOD.rglob("*") if p.is_symlink()]
+if links:
+    sys.exit(f"Links don't belong into the mod: {', '.join(links)}")
 files = {p.relative_to(MOD).as_posix(): p.read_bytes() for p in MOD.rglob("*") if p.is_file()}
 extra = [name for name in files if Path(name).suffix not in (".gd", ".json") and name != "LICENSE"]
 if extra:
