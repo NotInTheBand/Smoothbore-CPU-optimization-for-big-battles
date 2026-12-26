@@ -1,12 +1,14 @@
 # Smoothbore
 
-**CPU optimization for big battles in Defilade.** A mod that uses more of your processor's cores. Its gain was measured in solo battles.
+**CPU optimization for big battles in Defilade.** A mod that uses more of your processor's cores. Its gain was measured in solo battles, before Defilade's update of 25 December 2026.
 
+> **Defilade now does this by itself.** Since the update of 25 December 2026 (seen in 0.1.275), the game has the same switches on without any mod. Smoothbore notices that, changes nothing and says so in DefiladeSE's log. So with an up-to-date game it currently brings you nothing. Everything measured below is from Defilade 0.1.261.
+>
 > **Still being tested.** There is no download yet. It hasn't been tried in a match between two players over the internet. Saving and loading worked with 22 and with 300 men, but only one try each, so keep a copy of a saved war you care about.
 
 ## What it does
 
-Defilade already animates most men on all processor cores. Smoothbore turns on the game's own switches that do the same for men in trenches, behind cover or carrying crates.
+Defilade 0.1.261 animated most men on all processor cores. Smoothbore turns on the game's own switches that do the same for men in trenches, behind cover or carrying crates.
 
 - Every animation stays.
 - Battles are meant to play out exactly as without it. The game compared 17,150 poses with the ones made on a single core, and none differed because of the other cores.
@@ -14,6 +16,8 @@ Defilade already animates most men on all processor cores. Smoothbore turns on t
 - It is made for online battles too, whether you host or join. The other players don't need it. Tried in two matches between two copies of the game on one PC, once with the mod only at the host and once only at the joining player. Both matches ran to the end without trouble. A match between two players over the internet hasn't been tried yet. To play online without it, press F9 and turn off "Also in online battles".
 
 ## What to expect
+
+Nothing, with Defilade 0.1.275: the game does it by itself. These are the numbers from 0.1.261.
 
 Measured on one PC in solo battles of 400 men (200 a side), with the mod switched on and off within the same battle. Window and battle ran in one program, as they do with DefiladeSE up to 1.2.1:
 
@@ -35,7 +39,7 @@ The same goes for a solo battle that runs in a second program.
 
 ## What it needs
 
-- Defilade on Steam. Made for version 0.1.261.
+- Defilade on Steam. Made for version 0.1.261. With 0.1.275 it has nothing to do. That was read in the game and tried outside it, not in the real game yet.
 - [Defilade Script Extender (DefiladeSE)](https://www.nexusmods.com/defilade/mods/3), which loads mods. Smoothbore has run in the real game with 1.2.1 and 1.3.0.
 
 **DefiladeSE 1.3.0 can run a solo battle in a second program,** which makes the window smoother. On its automatic setting it does that only if every mod you use says that it works that way, and Smoothbore does.

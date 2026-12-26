@@ -2,7 +2,7 @@
 
 A mod for the Steam game Defilade that lowers the processor load of big battles. Subtitle: "CPU optimization for big battles". The user chose the name.
 
-**State (December 2026): being tested, not published.** The one part in it was measured in the real game under the mod's older name. Version 0.1.0 with this code and name has run there too, in a solo trench battle of 400 men, without script errors. Saving and loading worked with 22 and 300 men. The host's side was measured with two programs and no second player. Two matches between two copies on one PC passed, with the mod only at the host and only at the joining player. All of that was with DefiladeSE 1.2.1. With 1.3.0 a five-minute solo battle of 300 men in two programs passed. A match between two players over the internet hasn't been tried.
+**State (December 2026): being tested, not published. Since Defilade's update of 25 December 2026 (0.1.275) the game does by itself what the one part does.** The part notices that and changes nothing (read in the scripts and tried outside the game, not in the real one yet). All measurements are from 0.1.261: never use them as a promise for a newer version. Don't publish the mod before it has a part that saves something in the current game. The one part in it was measured in the real game under the mod's older name. Version 0.1.0 with this code and name has run there too, in a solo trench battle of 400 men, without script errors. Saving and loading worked with 22 and 300 men. The host's side was measured with two programs and no second player. Two matches between two copies on one PC passed, with the mod only at the host and only at the joining player. All of that was with DefiladeSE 1.2.1. With 1.3.0 a five-minute solo battle of 300 men in two programs passed. A match between two players over the internet hasn't been tried.
 
 GitHub (`NotInTheBand/Smoothbore-CPU-optimization-for-big-battles`, branch `main`) is the source of truth for what players get. Work on a branch and open a pull request.
 
@@ -37,7 +37,9 @@ godot --headless --script dev/tests/twin.gd
 
 - `dev/tests/beside.gd`: Smoothbore beside a made-up other mod. Run it the same way.
 
-Run both with Godot 4.7 before pushing. 22 lines of the first and 24 of the second have to say `ok`.
+- `dev/tests/pose_cores.gd`: the part in the mod with made-up switches, on and off by default. Run it the same way.
+
+Run all three with Godot 4.7 before pushing. 22 lines of the first, 24 of the second and 10 of the third have to say `ok`.
 
 ## Beside other mods
 
@@ -69,6 +71,7 @@ Following from those:
 
 - A part ships only with a measured gain of its own in several real battles, and without a single difference from the game.
 - A part that works something out itself goes through `twin.gd`. A part that only turns on a switch of the game runs the game's own code.
+- After an update of the game, look first whether it now does the same by itself. Then the part has to say so and change nothing.
 - Change the game only through `tools.put`. List every name a part needs in `NEEDS`, so that it stays off if an update removed one.
 - A part runs in online battles only if it changes nothing for the other players, also those who don't have the mod (`ONLINE` in the part). `pose_cores` does, by reading the game's code and a try outside the game.
 - Never draw from the game's shared random numbers in a part.
