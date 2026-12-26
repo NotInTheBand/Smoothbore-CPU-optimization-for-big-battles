@@ -39,7 +39,13 @@ godot --headless --script dev/tests/twin.gd
 
 - `dev/tests/pose_cores.gd`: the part in the mod with made-up switches, on and off by default. Run it the same way.
 
-Run all three with Godot 4.7 before pushing. 22 lines of the first, 24 of the second and 10 of the third have to say `ok`.
+- `dev/tests/deleted/`: `twin.gd` with things that were deleted, in a release build. It needs the Linux release template of Godot 4.7.1:
+
+```
+bash dev/tests/deleted/run.sh <Godot editor> <release template>
+```
+
+Run the first three with Godot 4.7 before pushing, and the last after a change to `twin.gd`. 22 lines of the first, 24 of the second, 10 of the third and 19 of the last have to say `ok`.
 
 ## Beside other mods
 
@@ -77,7 +83,7 @@ Following from those:
 - Never draw from the game's shared random numbers in a part.
 - No `class_name` and no `preload`: DefiladeSE loads the scripts from text.
 - A value read from the game can be an object that was deleted. In a release build, `v is Node` on it silently ends the function, and any call on it crashes. So ask `is_instance_valid(v)` first, or `typeof(v) == TYPE_OBJECT`. Only a release template shows this.
-- `twin.gd` still gets this wrong in `_flat` and `_keep`: a list with a deleted object counts as empty, which can hide a difference and empties the list. No part in the mod uses that code. Fix it, with a test in a release build, before one does.
+- `twin.gd` copes with deleted objects since December 2026. After a change to it, run `dev/tests/deleted/run.sh`, because only a release build shows this.
 - The 13% is from solo battles in one program, so always say "solo" with it. For hosts, say that their own picture should get smoother and that the battle runs at the same speed. Never promise a faster battle or orders that arrive sooner. Measured in two trench battles with two programs and no second player: about 16% less time per picture (±10), battle speed +0.3% (±3.4).
 - Say only what was measured, on what and how often. Mark estimates as estimates. The numbers in `README.md`, `README-players.txt` and `CPU-FIXES.md` have to agree.
 

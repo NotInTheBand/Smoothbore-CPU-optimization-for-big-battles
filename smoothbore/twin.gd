@@ -201,20 +201,27 @@ func _states(touched: Array) -> Dictionary:
 	return out
 
 
+# The game keeps names for things it has deleted. In the released game `is Object` or `is Node` on one of those ends the
+# function without a word, and a call on it crashes. So this comes before any such question.
+func _deleted(value: Variant) -> bool:
+	return typeof(value) == TYPE_OBJECT and not is_instance_valid(value)
+
+
 # Objects become their id: the same object, not one that looks the same. The order of a dictionary
 # counts, because the game may walk through it.
 func _flat(value: Variant) -> Variant:
+	if _deleted(value):
+		return ["deleted", hash([value])]   # tells one deleted object from another
 	if value is RandomNumberGenerator:
 		return ["dice", value.get_instance_id(), value.state]
 	if value is Object:
-		return ["object", value.get_instance_id()] if is_instance_valid(value) else ["object", 0]
+		return ["object", value.get_instance_id()]
 	if value is Array:
 		return value.map(_flat)
 	if value is Dictionary:
-		var pairs := []
-		for key in value:
-			pairs.append([_flat(key), _flat(value[key])])
-		return pairs
+		var keys: Array = value.keys()
+		var values: Array = value.values()
+		return range(keys.size()).map(func(i): return [_flat(keys[i]), _flat(values[i])])
 	if value is Callable or value is Signal:
 		return str(value)
 	return value
@@ -236,7 +243,11 @@ func _keep_all(touched: Array) -> Array:
 func _put_back_all(kept: Array) -> void:
 	for each in kept:
 		if each[1] != "":
-			each[0].set(each[1], _put_back(each[2]))
+			var value = _put_back(each[2])
+			each[0].set(each[1], value)
+			# A variable with a type doesn't take a deleted object. Null is the closest: the game can't tell them apart by ==.
+			if _deleted(value) and not is_same(each[0].get(each[1]), value):
+				each[0].set(each[1], null)
 			continue
 		var metas: Dictionary = _put_back(each[2])
 		for key in _metas(each[0]):
@@ -248,15 +259,26 @@ func _put_back_all(kept: Array) -> void:
 
 # Lists keep their identity, because somebody else may hold the same one.
 # Of an object only which one it is counts, except for dice: list the others in `touched` themselves.
+# A list with a type crashes the released game if a deleted object is put into it, unless the whole list comes from one
+# of the same type. So a copy of the list is kept, and of what is in it only what can change by itself.
+# A dictionary with objects as its type has no such way, so don't put one into `touched`.
 func _keep(value: Variant) -> Array:
+	if _deleted(value):
+		return [value]
 	if value is RandomNumberGenerator:
 		return [value, value.state]
 	if value is Array and not value.is_read_only():
-		return [value, value.map(_keep)]
+		var inside := {}
+		for i in value.size():
+			var kept := _keep(value[i])
+			if kept.size() > 1 or typeof(value[i]) >= TYPE_PACKED_BYTE_ARRAY:
+				inside[i] = kept
+		return [value, value.duplicate(), inside]
 	if value is Dictionary and not value.is_read_only():
 		var pairs := []
-		for key in value:
-			pairs.append([key, _keep(value[key])])
+		var values: Array = value.values()
+		for key in value.keys():
+			pairs.append([key, _keep(values[pairs.size()])])
 		return [value, pairs]
 	if typeof(value) >= TYPE_PACKED_BYTE_ARRAY:
 		return [value.duplicate()]
@@ -265,10 +287,14 @@ func _keep(value: Variant) -> Array:
 
 func _put_back(kept: Array) -> Variant:
 	var value = kept[0]
+	if _deleted(value):
+		return value
 	if value is RandomNumberGenerator:
 		value.state = kept[1]
-	elif kept.size() == 2 and value is Array:
-		value.assign(kept[1].map(_put_back))
+	elif kept.size() == 3:
+		value.assign(kept[1])
+		for i in kept[2]:
+			value[i] = _put_back(kept[2][i])
 	elif kept.size() == 2:
 		value.clear()
 		for pair in kept[1]:
