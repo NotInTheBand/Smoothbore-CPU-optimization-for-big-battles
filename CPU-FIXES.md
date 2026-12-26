@@ -1,6 +1,8 @@
 # All CPU fixes in Smoothbore
 
-Everything we built, tested or turned down to make big Defilade battles lighter on the processor. Last updated 24 December 2026, for Defilade 0.1.261.
+Everything we built, tested or turned down to make big Defilade battles lighter on the processor. Last updated 26 December 2026.
+
+**Defilade's update of 25 December 2026 (0.1.275) changed a lot here.** The developer says that battles with 500 to 1,000 soldiers run 1.5 to 4 times as fast. We haven't measured that. The game now does by itself what the fix in the mod did. All times below are from 0.1.261, before that update, so they no longer say what a fix would save today.
 
 ## How to read this
 
@@ -22,7 +24,7 @@ The fix in the mod is made to work in online battles too, whether you host or jo
 - **What it does:** Defilade already animates most men on all processor cores. This turns on the game's own switches that do the same for men in trenches, behind cover or carrying crates.
 - **Saves:** solo trench battle, 13% of each step (measured, 7 battles, likely between 8 and 17%). Solo battle on open ground, no clear gain (6 battles, +0.7%). With the battle in a second program, as in a hosted match, but without a second player: about 16% less time for each picture in the host's window (measured, 2 trench battles with about 400 men and 10 vehicles, likely between 6 and 26%), and no difference in the battle's speed beyond about 4% either way.
 - **Same battle?** Yes, as far as checked. The game compared 17,150 poses with the ones made on a single core: none differed because of the other cores. Every animation stays.
-- **State:** in the mod, on by default. Saving and loading worked with 22 and with 300 men, and the save also loads and runs without the mod (one try each). Still to do: a match between two players over the internet, and more close-up pictures.
+- **State:** Defilade does it by itself since 0.1.275, so there is nothing left to save here. The mod notices that and changes nothing. With 0.1.261 it was on by default. Saving and loading worked with 22 and with 300 men, and the save also loads and runs without the mod (one try each).
 
 ## Built and tried in the real game, but not in the mod
 
@@ -54,43 +56,43 @@ None of these is in the mod. Unless it says otherwise, none has run in a real ba
 - **What it does:** this does the last step of animating wounded men, medics and men who drag others on all cores.
 - **Saves:** 3.5 to 4 ms of each step on open ground, about 2 ms in a trench (estimated).
 - **Same battle?** No difference in 97,000 poses, tested outside the game. Every animation stays.
-- **State:** ready for its test in the real game. Like the fix in the mod, it probably doesn't speed up a hosted battle.
+- **State:** waits. Since 0.1.275 the game itself does more for wounded men on all cores, so less is left to save. It probably doesn't speed up a hosted battle either.
 
 ### Prepare men in trenches on all cores
 - **What it does:** this works out how a man in a trench should stand on the other cores too, for the men where the order can't matter.
 - **Saves:** 4 to 5 ms of each step in a trench battle (estimated). Nothing on open ground.
-- **Same battle?** No difference in 600,000 comparisons, tested outside the game.
-- **State:** waits for its test in the real game. It works only together with the animation fix that is in the mod, and like that one it probably doesn't speed up a hosted battle.
+- **Same battle?** No difference in 600,000 comparisons, tested outside the game, and none in another 600,000 with the version for 0.1.275.
+- **State:** the game still doesn't do this itself in 0.1.275, so it is the most promising one left. It waits for its test in the real game. Like the fix in the mod, it probably doesn't speed up a hosted battle.
 
 ### Faster target search for vehicles
 - **What it does:** when a tank or a machine gun on a vehicle looks for a target, this compares only men who are close together, and finds the same groups.
 - **Saves:** not measured. It can matter only in battles with many vehicles and many men close together.
-- **Same battle?** The same target in all 2,144 searches, tested outside the game. In the game, no difference in 18,203 searches of tank guns and machine guns, in one battle with vehicles of many kinds. An earlier try had one difference in 2,562, which pointed to a fault in the check. That fault is corrected.
-- **State:** its speed has to be measured next. This is work that the battle itself does, so unlike the animation fixes it could also help a match you host.
+- **Same battle?** The same target in all 2,144 searches, tested outside the game. In the game, no difference in 18,203 searches of tank guns and machine guns, in one battle with vehicles of many kinds. An earlier try had one difference in 2,562, which pointed to a fault in the check. That fault is corrected. With 0.1.275, no difference in 2,144 searches outside the game.
+- **State:** the game still searches the same way in 0.1.275. The speed of this fix has to be measured next. This is work that the battle itself does, so unlike the animation fixes it could also help a match you host.
 
 ### Work out each man's height above the ground on all cores
 - **What it does:** this moves working out where a man's feet touch the ground to the core that animates him.
 - **Saves:** 0.5 to 1 ms of each step (estimated).
 - **Same battle?** No difference in 360,000 poses, tested outside the game.
-- **State:** waits for its test. A gain this small may be impossible to show, and then it stays out. It probably doesn't speed up a hosted battle either.
+- **State:** dropped. Since 0.1.275 the game does this itself for most men.
 
 ### Less work for wounded men who lie still
 - **What it does:** this ends three checks for a wounded man early when they can't matter.
 - **Saves:** 0.6 to 0.9 ms of each step with 70 to 110 wounded (estimated). Nothing at the start of a battle.
 - **Same battle?** No difference in 12 random runs, tested outside the game.
-- **State:** a short measurement first has to show that it's worth it.
+- **State:** still fits 0.1.275. A short measurement first has to show that it's worth it.
 
 ### Shorter rescue check
 - **What it does:** a squad only needs to know whether anyone sees the wounded man, and whether one of them is calm enough to be a danger. This answers only those two questions.
 - **Saves:** at most about 0.4 ms in each battle moment (estimated).
-- **Same battle?** Same decisions in made-up battles, tested outside the game.
-- **State:** a two-minute count in the real game decides.
+- **Same battle?** Same decisions in made-up battles, tested outside the game with 0.1.261.
+- **State:** dropped after 0.1.275. The gain was too small to be worth fitting it to the new version.
 
 ### Choose cover without asking twice
 - **What it does:** this leaves out repeated questions while a man chooses his cover.
 - **Saves:** a third to more than half of one choice (tested outside the game). But choosing cover is a small part of a battle, so at most about 0.8% of each step (estimated). Towns and trenches would gain most.
 - **Same battle?** The same place was chosen in all 6,480 choices, tested outside the game.
-- **State:** a two-minute count in the real game decides.
+- **State:** dropped after 0.1.275. The gain was too small to be worth fitting it to the new version.
 
 ## Ideas that wait
 

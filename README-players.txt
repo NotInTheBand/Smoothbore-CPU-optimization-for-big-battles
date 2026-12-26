@@ -6,10 +6,14 @@ CPU optimization for big battles.
 Lowers the processor load of big solo battles by using more of your processor's cores.
 It doesn't touch graphics settings, and it doesn't change how a battle plays.
 
+DEFILADE NOW DOES THIS BY ITSELF. Since its update of 25 December 2026 (seen in 0.1.275), the game has the same
+switches on without any mod. Smoothbore notices that, changes nothing and says so in DefiladeSE's log. So with an
+up-to-date game it currently brings you nothing. All numbers below are from Defilade 0.1.261.
+
 
 What it does
 ------------
-Defilade already animates most men on all processor cores. This mod turns on the game's own switches that do
+Defilade 0.1.261 animated most men on all processor cores. This mod turns on the game's own switches that do
 the same for men in trenches, behind cover or carrying crates.
 Every animation stays.
 
@@ -58,5 +62,5 @@ Good to know
 - DefiladeSE 1.3.0 can run a solo battle in a second program, which makes the window smoother. On its automatic
   setting it does that only if every mod you use says that it works that way, and Smoothbore does.
 - If a game update removes something it needs, it stays off and says so in DefiladeSE's log.
-- Made for Defilade 0.1.261.
+- Made for Defilade 0.1.261. With 0.1.275 it has nothing to do (tried outside the game, not in it yet).
 - Free software under the GNU GPL, version 3 only. The text is in LICENSE.
