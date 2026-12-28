@@ -1,6 +1,6 @@
 # All CPU fixes in Smoothbore
 
-Everything we built, tested or turned down to make big Defilade battles lighter on the processor. Last updated 26 December 2026.
+Everything we built, tested or turned down to make big Defilade battles lighter on the processor. Last updated 28 December 2026, for Defilade 0.1.277.
 
 **Defilade's update of 25 December 2026 (0.1.275) changed a lot here.** The developer says that battles with 500 to 1,000 soldiers run 1.5 to 4 times as fast. We haven't measured that. The game now does by itself what the fix in the mod did. All times below are from 0.1.261, before that update, so they no longer say what a fix would save today.
 
@@ -62,13 +62,13 @@ None of these is in the mod. Unless it says otherwise, none has run in a real ba
 - **What it does:** this works out how a man in a trench should stand on the other cores too, for the men where the order can't matter.
 - **Saves:** 4 to 5 ms of each step in a trench battle (estimated). Nothing on open ground.
 - **Same battle?** No difference in 600,000 comparisons, tested outside the game, and none in another 600,000 with the version for 0.1.275.
-- **State:** the game still doesn't do this itself in 0.1.275, so it is the most promising one left. It waits for its test in the real game. Like the fix in the mod, it probably doesn't speed up a hosted battle.
+- **State:** the game still doesn't do this itself in 0.1.277, so it is the most promising one left. It waits for its test in the real game. Like the fix in the mod, it probably doesn't speed up a hosted battle.
 
 ### Faster target search for vehicles
 - **What it does:** when a tank or a machine gun on a vehicle looks for a target, this compares only men who are close together, and finds the same groups.
 - **Saves:** not measured. It can matter only in battles with many vehicles and many men close together.
-- **Same battle?** The same target in all 2,144 searches, tested outside the game. In the game, no difference in 18,203 searches of tank guns and machine guns, in one battle with vehicles of many kinds. An earlier try had one difference in 2,562, which pointed to a fault in the check. That fault is corrected. With 0.1.275, no difference in 2,144 searches outside the game.
-- **State:** the game still searches the same way in 0.1.275. The speed of this fix has to be measured next. This is work that the battle itself does, so unlike the animation fixes it could also help a match you host.
+- **Same battle?** The same target in all 2,144 searches, tested outside the game. In the game, no difference in 18,203 searches of tank guns and machine guns, in one battle with vehicles of many kinds. An earlier try had one difference in 2,562, which pointed to a fault in the check. That fault is corrected. With 0.1.275 and 0.1.277, no difference in 2,144 searches outside the game.
+- **State:** the game still searches the same way in 0.1.277. The speed of this fix has to be measured next. This is work that the battle itself does, so unlike the animation fixes it could also help a match you host.
 
 ### Work out each man's height above the ground on all cores
 - **What it does:** this moves working out where a man's feet touch the ground to the core that animates him.
@@ -80,7 +80,7 @@ None of these is in the mod. Unless it says otherwise, none has run in a real ba
 - **What it does:** this ends three checks for a wounded man early when they can't matter.
 - **Saves:** 0.6 to 0.9 ms of each step with 70 to 110 wounded (estimated). Nothing at the start of a battle.
 - **Same battle?** No difference in 12 random runs, tested outside the game.
-- **State:** still fits 0.1.275. A short measurement first has to show that it's worth it.
+- **State:** still fits 0.1.277. A short measurement first has to show that it's worth it.
 
 ### Shorter rescue check
 - **What it does:** a squad only needs to know whether anyone sees the wounded man, and whether one of them is calm enough to be a danger. This answers only those two questions.

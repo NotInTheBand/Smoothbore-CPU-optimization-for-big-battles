@@ -2,7 +2,7 @@
 
 **CPU optimization for big battles in Defilade.** A mod that uses more of your processor's cores. Its gain was measured in solo battles, before Defilade's update of 25 December 2026.
 
-> **Defilade now does this by itself.** Since the update of 25 December 2026 (seen in 0.1.275), the game has the same switches on without any mod. Smoothbore notices that, changes nothing and says so in DefiladeSE's log. So with an up-to-date game it currently brings you nothing. Everything measured below is from Defilade 0.1.261.
+> **Defilade now does this by itself.** Since the update of 25 December 2026 (seen in 0.1.275 and 0.1.277), the game has the same switches on without any mod. Smoothbore notices that, changes nothing and says so in DefiladeSE's log. So with an up-to-date game it currently brings you nothing. Everything measured below is from Defilade 0.1.261.
 >
 > **Still being tested.** There is no download yet. It hasn't been tried in a match between two players over the internet. Saving and loading worked with 22 and with 300 men, but only one try each, so keep a copy of a saved war you care about.
 
@@ -17,7 +17,7 @@ Defilade 0.1.261 animated most men on all processor cores. Smoothbore turns on t
 
 ## What to expect
 
-Nothing, with Defilade 0.1.275: the game does it by itself. These are the numbers from 0.1.261.
+Nothing, with Defilade 0.1.275 or 0.1.277: the game does it by itself. These are the numbers from 0.1.261.
 
 Measured on one PC in solo battles of 400 men (200 a side), with the mod switched on and off within the same battle. Window and battle ran in one program, as they do with DefiladeSE up to 1.2.1:
 
@@ -39,7 +39,7 @@ The same goes for a solo battle that runs in a second program.
 
 ## What it needs
 
-- Defilade on Steam. Made for version 0.1.261. With 0.1.275 it has nothing to do. That was read in the game and tried outside it, not in the real game yet.
+- Defilade on Steam. Made for version 0.1.261. With 0.1.275 and 0.1.277 it has nothing to do. That was read in the game and tried outside it, not in the real game yet.
 - [Defilade Script Extender (DefiladeSE)](https://www.nexusmods.com/defilade/mods/3), which loads mods. Smoothbore has run in the real game with 1.2.1 and 1.3.0.
 
 **DefiladeSE 1.3.0 can run a solo battle in a second program,** which makes the window smoother. On its automatic setting it does that only if every mod you use says that it works that way, and Smoothbore does.
