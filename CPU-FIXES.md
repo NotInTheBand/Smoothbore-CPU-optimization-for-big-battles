@@ -66,9 +66,9 @@ None of these is in the mod. Unless it says otherwise, none has run in a real ba
 
 ### Faster target search for vehicles
 - **What it does:** when a tank or a machine gun on a vehicle looks for a target, this compares only men who are close together, and finds the same groups.
-- **Saves:** not measured. It can matter only in battles with many vehicles and many men close together.
+- **Saves:** about 13 ms of a battle step of about 60, in two very heavy solo battles with 0.1.277 (250 men and 60 vehicles a side, battle in a second program, measuring tool running, which makes every step longer). That battle ran slower than normal, and with the fix it got through about 15.5 steps a second instead of 13. Two battles are too few to be sure of the size. A usual skirmish will gain less, and with few vehicles probably nothing.
 - **Same battle?** The same target in all 2,144 searches, tested outside the game. In the game, no difference in 18,203 searches of tank guns and machine guns, in one battle with vehicles of many kinds. An earlier try had one difference in 2,562, which pointed to a fault in the check. That fault is corrected. With 0.1.275 and 0.1.277, no difference in 2,144 searches outside the game.
-- **State:** the game still searches the same way in 0.1.277. The speed of this fix has to be measured next. This is work that the battle itself does, so unlike the animation fixes it could also help a match you host.
+- **State:** the game still searches the same way in 0.1.277. This fix is worth going on with, but it isn't in the mod: it has to change the game's own scripts at the start, and the mod can't do that yet. This is work that the battle itself does, so unlike the animation fixes it could also help a match you host. That hasn't been tried.
 
 ### Work out each man's height above the ground on all cores
 - **What it does:** this moves working out where a man's feet touch the ground to the core that animates him.
