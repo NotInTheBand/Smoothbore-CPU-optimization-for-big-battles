@@ -39,7 +39,7 @@ The same goes for a solo battle that runs in a second program.
 
 ## What it needs
 
-- Defilade on Steam. Made for version 0.1.261. With 0.1.275 and 0.1.277 it has nothing to do. That was read in the game and tried outside it, not in the real game yet.
+- Defilade on Steam. Made for version 0.1.261. With 0.1.275 and 0.1.277 it has nothing to do. That was seen in the real game with 0.1.277: in three solo trench battles of 400 men with the mod, the game had the switches on by itself and Smoothbore changed nothing.
 - [Defilade Script Extender (DefiladeSE)](https://www.nexusmods.com/defilade/mods/3), which loads mods. Smoothbore has run in the real game with 1.2.1 and 1.3.0.
 
 **DefiladeSE 1.3.0 can run a solo battle in a second program,** which makes the window smoother. On its automatic setting it does that only if every mod you use says that it works that way, and Smoothbore does.

@@ -62,5 +62,5 @@ Good to know
 - DefiladeSE 1.3.0 can run a solo battle in a second program, which makes the window smoother. On its automatic
   setting it does that only if every mod you use says that it works that way, and Smoothbore does.
 - If a game update removes something it needs, it stays off and says so in DefiladeSE's log.
-- Made for Defilade 0.1.261. With 0.1.275 and 0.1.277 it has nothing to do (tried outside the game, not in it yet).
+- Made for Defilade 0.1.261. With 0.1.275 and 0.1.277 it has nothing to do (seen in the game with 0.1.277).
 - Free software under the GNU GPL, version 3 only. The text is in LICENSE.

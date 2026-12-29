@@ -1,8 +1,8 @@
 # All CPU fixes in Smoothbore
 
-Everything we built, tested or turned down to make big Defilade battles lighter on the processor. Last updated 28 December 2026, for Defilade 0.1.277.
+Everything we built, tested or turned down to make big Defilade battles lighter on the processor. Last updated 29 December 2026, for Defilade 0.1.277.
 
-**Defilade's update of 25 December 2026 (0.1.275) changed a lot here.** The developer says that battles with 500 to 1,000 soldiers run 1.5 to 4 times as fast. We haven't measured that. The game now does by itself what the fix in the mod did. All times below are from 0.1.261, before that update, so they no longer say what a fix would save today.
+**Defilade's update of 25 December 2026 (0.1.275) changed a lot here.** The developer says that battles with 500 to 1,000 soldiers run 1.5 to 4 times as fast. We haven't measured that. The game now does by itself what the fix in the mod did. Times below are from 0.1.261, before that update, unless a line names 0.1.277, so they no longer say what a fix would save today.
 
 ## How to read this
 
@@ -24,7 +24,7 @@ The fix in the mod is made to work in online battles too, whether you host or jo
 - **What it does:** Defilade already animates most men on all processor cores. This turns on the game's own switches that do the same for men in trenches, behind cover or carrying crates.
 - **Saves:** solo trench battle, 13% of each step (measured, 7 battles, likely between 8 and 17%). Solo battle on open ground, no clear gain (6 battles, +0.7%). With the battle in a second program, as in a hosted match, but without a second player: about 16% less time for each picture in the host's window (measured, 2 trench battles with about 400 men and 10 vehicles, likely between 6 and 26%), and no difference in the battle's speed beyond about 4% either way.
 - **Same battle?** Yes, as far as checked. The game compared 17,150 poses with the ones made on a single core: none differed because of the other cores. Every animation stays.
-- **State:** Defilade does it by itself since 0.1.275, so there is nothing left to save here. The mod notices that and changes nothing. With 0.1.261 it was on by default. Saving and loading worked with 22 and with 300 men, and the save also loads and runs without the mod (one try each).
+- **State:** Defilade does it by itself since 0.1.275, so there is nothing left to save here. The mod notices that and changes nothing, also seen in the real game with 0.1.277 (three solo trench battles). With 0.1.261 it was on by default. Saving and loading worked with 22 and with 300 men, and the save also loads and runs without the mod (one try each).
 
 ## Built and tried in the real game, but not in the mod
 
@@ -60,9 +60,9 @@ None of these is in the mod. Unless it says otherwise, none has run in a real ba
 
 ### Prepare men in trenches on all cores
 - **What it does:** this works out how a man in a trench should stand on the other cores too, for the men where the order can't matter.
-- **Saves:** 4 to 5 ms of each step in a trench battle (estimated). Nothing on open ground.
-- **Same battle?** No difference in 600,000 comparisons, tested outside the game, and none in another 600,000 with the version for 0.1.275.
-- **State:** the game still doesn't do this itself in 0.1.277, so it is the most promising one left. It waits for its test in the real game. Like the fix in the mod, it probably doesn't speed up a hosted battle.
+- **Saves:** little. In four solo trench battles of 400 men with 0.1.277, the scripts that run for each picture took 0.25 ms less (likely between 0.15 and 0.34), of about 10 ms for a whole picture. The whole picture got about 4.6% shorter on average, but between 1 and 8% from battle to battle, so that isn't clear. Battle steps took the same time. Nothing is expected on open ground.
+- **Same battle?** No difference in 600,000 comparisons, tested outside the game, and none in another 600,000 with the version for 0.1.275. In the real game with 0.1.277, no difference in 500,715 poses, in one battle.
+- **State:** set aside. It works with 0.1.277, but the gain is too small for a fix that has to change the game's own scripts at the start.
 
 ### Faster target search for vehicles
 - **What it does:** when a tank or a machine gun on a vehicle looks for a target, this compares only men who are close together, and finds the same groups.
@@ -78,9 +78,9 @@ None of these is in the mod. Unless it says otherwise, none has run in a real ba
 
 ### Less work for wounded men who lie still
 - **What it does:** this ends three checks for a wounded man early when they can't matter.
-- **Saves:** 0.6 to 0.9 ms of each step with 70 to 110 wounded (estimated). Nothing at the start of a battle.
+- **Saves:** next to nothing. In the real game with 0.1.277 the three checks took about 0.12 microseconds for each wounded man, so about 0.005 ms of a step with 40 of them (one battle). Our estimate for 0.1.261 was 0.6 to 0.9 ms.
 - **Same battle?** No difference in 12 random runs, tested outside the game.
-- **State:** still fits 0.1.277. A short measurement first has to show that it's worth it.
+- **State:** dropped after that measurement.
 
 ### Shorter rescue check
 - **What it does:** a squad only needs to know whether anyone sees the wounded man, and whether one of them is calm enough to be a danger. This answers only those two questions.
